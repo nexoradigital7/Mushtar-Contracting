@@ -1,0 +1,729 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Explore completed construction projects by Mushtar Contracting in Karachi.">
+<title>Projects | Mushtar Contracting</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    padding-top: 80px;
+    overflow-x: hidden;
+    background: #f8f9fa;
+    color: #222;
+}
+
+/* SHARED HEADER - SAME AS SERVICES */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 80px;
+    z-index: 1030;
+    background: #fff !important;
+    padding: 10px 0;
+    box-shadow: 0 3px 18px rgba(0,0,0,0.07);
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #111 !important;
+    white-space: nowrap;
+    margin: 0;
+}
+
+.navbar-brand img {
+    height: 40px;
+    width: auto;
+    max-width: 65px;
+    object-fit: contain;
+}
+
+.navbar .navbar-nav {
+    align-items: center;
+}
+
+.navbar .nav-link {
+    color: #333 !important;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 12px !important;
+    margin: 0;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+    color: #c49a45 !important;
+}
+
+.navbar .nav-link.active {
+    color: #c49a45 !important;
+    font-weight: 600;
+    border-bottom: 2px solid #c49a45;
+}
+
+.navbar-toggler {
+    border: 1px solid #ddd;
+    padding: 6px 10px;
+    box-shadow: none !important;
+}
+
+/* PAGE HEADING */
+
+.section {
+    padding: 65px 0 80px;
+}
+
+.heading-card {
+    min-height: 220px;
+    background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1600')
+        center/cover no-repeat;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 55px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.heading-card h1 {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 800;
+    color: white;
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 15px;
+    margin: 0;
+}
+
+.heading-card p {
+    color: #eee;
+    text-align: center;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* PROJECT HEADING */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.section-heading .eyebrow {
+    color: #c49a45;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 800;
+    margin: 10px 0;
+    color: #222;
+}
+
+.section-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* PROJECT CARDS */
+
+.project-card {
+    height: 100%;
+    background: #fff;
+    border: 1px solid #e9e9e9;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 7px 24px rgba(0,0,0,0.045);
+    transition: .3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.11);
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+    background: #eee;
+    overflow: hidden;
+}
+
+.project-gallery img {
+    display: block;
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: .35s ease;
+}
+
+.project-gallery img:hover {
+    filter: brightness(.85);
+}
+
+.project-info {
+    padding: 23px 21px 25px;
+}
+
+.project-info h3 {
+    color: #222;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 17px;
+}
+
+.project-info h3::after {
+    content: "";
+    display: block;
+    width: 42px;
+    height: 3px;
+    background: #c49a45;
+    border-radius: 5px;
+    margin-top: 11px;
+}
+
+.project-meta {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.project-meta li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #666;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+.project-meta i {
+    color: #c49a45;
+    width: 15px;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.project-meta strong {
+    color: #333;
+    font-weight: 600;
+}
+
+/* IMAGE LIGHTBOX */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(0,0,0,.93);
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #111;
+    color: white;
+    padding: 45px 0 30px;
+    text-align: center;
+}
+
+.footer h5 {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.footer p {
+    color: #bbb;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 991px) {
+
+    .navbar .navbar-nav {
+        width: 100%;
+        align-items: stretch !important;
+        padding: 12px 0;
+    }
+
+    .navbar .nav-item {
+        width: 100%;
+        text-align: center;
+    }
+
+    .navbar .nav-link {
+        display: block;
+        width: 100%;
+        text-align: center !important;
+        padding: 11px 10px !important;
+    }
+
+    .navbar .nav-link.active {
+        border-bottom: none;
+        background: #f8f5ef;
+        border-radius: 5px;
+    }
+}
+
+@media(max-width: 768px) {
+    .section {
+        padding: 50px 0 60px;
+    }
+
+    .heading-card {
+        min-height: 180px;
+        margin-bottom: 40px;
+    }
+
+    .project-gallery img {
+        height: 155px;
+    }
+}
+
+@media(max-width: 576px) {
+
+    body {
+        padding-top: 72px;
+    }
+
+    .navbar {
+        min-height: 72px;
+    }
+
+    .navbar-brand {
+        font-size: 17px;
+    }
+
+    .navbar-brand img {
+        height: 40px;
+    }
+
+    .section {
+        padding: 42px 0 55px;
+    }
+
+    .heading-card {
+        min-height: 145px;
+        border-radius: 10px;
+        margin-bottom: 32px;
+    }
+
+    .heading-card h1 {
+        font-size: 28px;
+    }
+
+    .heading-card p {
+        font-size: 12px;
+        padding: 0 12px;
+    }
+
+    .project-gallery img {
+        height: 135px;
+    }
+
+    .project-info {
+        padding: 19px 17px 22px;
+    }
+
+    .footer {
+        padding: 35px 12px 22px;
+    }
+}
+
+@media(max-width: 380px) {
+    .navbar-brand {
+        font-size: 16px;
+        gap: 5px;
+    }
+
+    .project-gallery img {
+        height: 115px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR - EXACT SERVICES HEADER -->
+
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+<div class="container">
+
+<a class="navbar-brand" href="index.html">
+<img src="logo.jpg" alt="Mushtar Contracting Logo">
+Mushtar Contracting
+</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+<li class="nav-item"><a class="nav-link active" aria-current="page" href="projects.html">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="estimate.html">Estimator</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+</ul>
+</div>
+
+</div>
+</nav>
+
+<!-- PROJECT CONTENT -->
+
+<section class="section">
+<div class="container">
+
+<div class="heading-card">
+<div>
+<h1>Our Projects</h1>
+<p>Delivering Quality Construction Across Multiple Sectors</p>
+</div>
+</div>
+
+<div class="section-heading">
+<span class="eyebrow">Our Portfolio</span>
+<h2>Featured Projects</h2>
+<p>A selection of our construction projects.</p>
+</div>
+
+<div class="row g-4">
+
+<!-- 1 -->
+<div class="col-md-6 col-lg-4">
+<div class="project-card">
+<div class="project-gallery">
+<img src="d1.jpg" alt="Dental Clinic project 1" loading="lazy">
+<img src="d2.jpg" alt="Dental Clinic project 2" loading="lazy">
+<img src="d3.jpg" alt="Dental Clinic project 3" loading="lazy">
+<img src="d4.jpg" alt="Dental Clinic project 4" loading="lazy">
+</div>
+<div class="project-info">
+<h3>Dental Clinic</h3>
+<ul class="project-meta">
+<li><i class="fas fa-drafting-compass"></i><span><strong>Architect:</strong> Zavia Architecture</span></li>
+<li><i class="fas fa-user"></i><span><strong>Client:</strong> Dental Clinic</span></li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="col-md-6 col-lg-4">
+<div class="project-card">
+<div class="project-gallery">
+<img src="k1.jpg" alt="Tabba Kidney Institute 1" loading="lazy">
+<img src="k2.jpg" alt="Tabba Kidney Institute 2" loading="lazy">
+<img src="k3.jpg" alt="Tabba Kidney Institute 3" loading="lazy">
+<img src="k4.jpg" alt="Tabba Kidney Institute 4" loading="lazy">
+</div>
+<div class="project-info">
+<h3>Tabba Kidney Institute</h3>
+<ul class="project-meta">
+<li><i class="fas fa-drafting-compass"></i><span><strong>Architect:</strong> Zavia Architecture</span></li>
+<li><i class="fas fa-location-dot"></i><span><strong>Location:</strong> Nazimabad, Karachi</span></li>
+<li><i class="fas fa-ruler-combined"></i><span><strong>Area:</strong> 35,000 Sft</span></li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="col-md-6 col-lg-4">
+<div class="project-card">
+<div class="project-gallery">
+<img src="mb1.jpg" alt="Meezan Bank Head Office 1" loading="lazy">
+<img src="mb2.jpg" alt="Meezan Bank Head Office 2" loading="lazy">
+<img src="mb3.jpg" alt="Meezan Bank Head Office 3" loading="lazy">
+<img src="mb4.jpg" alt="Meezan Bank Head Office 4" loading="lazy">
+</div>
+<div class="project-info">
+<h3>Meezan Bank Head Office</h3>
+<ul class="project-meta">
+<li><i class="fas fa-drafting-compass"></i><span><strong>Architect:</strong> Arshad Shahid Abdullah Pvt Ltd</span></li>
+<li><i class="fas fa-location-dot"></i><span><strong>Location:</strong> SITE Area, Karachi</span></li>
+<li><i class="fas fa-ruler-combined"></i><span><strong>Area:</strong> 250,000 Sft</span></li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="col-md-6 col-lg-4">
+<div class="project-card">
+<div class="project-gallery">
+<img src="h1.jpg" alt="Tabba Heart Institute 1" loading="lazy">
+<img src="h2.jpg" alt="Tabba Heart Institute 2" loading="lazy">
+<img src="h3.jpg" alt="Tabba Heart Institute 3" loading="lazy">
+<img src="h4.jpg" alt="Tabba Heart Institute 4" loading="lazy">
+</div>
+<div class="project-info">
+<h3>Tabba Heart Institute</h3>
+<ul class="project-meta">
+<li><i class="fas fa-drafting-compass"></i><span><strong>Architect:</strong> Arshad Shahid Abdullah Pvt Ltd</span></li>
+<li><i class="fas fa-location-dot"></i><span><strong>Location:</strong> Azizabad, Karachi</span></li>
+<li><i class="fas fa-ruler-combined"></i><span><strong>Area:</strong> 150,000 Sft</span></li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="col-md-6 col-lg-4">
+<div class="project-card">
+<div class="project-gallery">
+<img src="a1.jpg" alt="Atlas Honda Institute 1" loading="lazy">
+<img src="a2.jpg" alt="Atlas Honda Institute 2" loading="lazy">
+<img src="a3.jpg" alt="Atlas Honda Institute 3" loading="lazy">
+<img src="a4.jpg" alt="Atlas Honda Institute 4" loading="lazy">
+</div>
+<div class="project-info">
+<h3>Atlas Honda Institute</h3>
+<ul class="project-meta">
+<li><i class="fas fa-drafting-compass"></i><span><strong>Architect:</strong> Hafiz Sher Ali Architects</span></li>
+<li><i class="fas fa-location-dot"></i><span><strong>Location:</strong> SITE Area, Karachi</span></li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- 6 -->
+<div class="col-md-6 col-lg-4">
+<div class="project-card">
+<div class="project-gallery">
+<img src="kk1.jpg" alt="Khursheed Khan Associate 1" loading="lazy">
+<img src="kk2.jpg" alt="Khursheed Khan Associate 2" loading="lazy">
+<img src="kk3.jpg" alt="Khursheed Khan Associate 3" loading="lazy">
+<img src="kk4.jpg" alt="Khursheed Khan Associate 4" loading="lazy">
+</div>
+<div class="project-info">
+<h3>Khursheed Khan Associate</h3>
+<ul class="project-meta">
+<li><i class="fas fa-drafting-compass"></i><span><strong>Architect:</strong> Zavia Architecture</span></li>
+<li><i class="fas fa-user"></i><span><strong>Client:</strong> Khursheed Khan</span></li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- 7 -->
+<div class="col-md-6 col-lg-4">
+<div class="project-card">
+<div class="project-gallery">
+<img src="s1.jpg" alt="Humayun M Siddiqui Residence 1" loading="lazy">
+<img src="s2.jpg" alt="Humayun M Siddiqui Residence 2" loading="lazy">
+<img src="s3.jpg" alt="Humayun M Siddiqui Residence 3" loading="lazy">
+<img src="s4.jpg" alt="Humayun M Siddiqui Residence 4" loading="lazy">
+</div>
+<div class="project-info">
+<h3>Humayun M. Siddiqui Residence</h3>
+<ul class="project-meta">
+<li><i class="fas fa-drafting-compass"></i><span><strong>Architect:</strong> Zavia Architecture</span></li>
+<li><i class="fas fa-location-dot"></i><span><strong>Location:</strong> DHA Phase 8, Karachi</span></li>
+<li><i class="fas fa-ruler-combined"></i><span><strong>Area:</strong> 4,200 Sft</span></li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- 8 -->
+<div class="col-md-6 col-lg-4">
+<div class="project-card">
+<div class="project-gallery">
+<img src="b1.jpg" alt="Bait Ul Sukoon Cancer Hospital 1" loading="lazy">
+<img src="b2.jpg" alt="Bait Ul Sukoon Cancer Hospital 2" loading="lazy">
+<img src="b3.jpg" alt="Bait Ul Sukoon Cancer Hospital 3" loading="lazy">
+<img src="b4.jpg" alt="Bait Ul Sukoon Cancer Hospital 4" loading="lazy">
+</div>
+<div class="project-info">
+<h3>Bait Ul Sukoon Cancer Hospital</h3>
+<ul class="project-meta">
+<li><i class="fas fa-drafting-compass"></i><span><strong>Architect:</strong> Yousuf Associates</span></li>
+<li><i class="fas fa-location-dot"></i><span><strong>Location:</strong> Hill Park, Karachi</span></li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- 9 -->
+<div class="col-md-6 col-lg-4">
+<div class="project-card">
+<div class="project-gallery">
+<img src="m1.jpg" alt="Muzaffar Ali Khan Residence 1" loading="lazy">
+<img src="m2.jpg" alt="Muzaffar Ali Khan Residence 2" loading="lazy">
+<img src="m3.jpg" alt="Muzaffar Ali Khan Residence 3" loading="lazy">
+<img src="m4.jpg" alt="Muzaffar Ali Khan Residence 4" loading="lazy">
+</div>
+<div class="project-info">
+<h3>Muzaffar Ali Khan Residence</h3>
+<ul class="project-meta">
+<li><i class="fas fa-drafting-compass"></i><span><strong>Architect:</strong> Bilgrami Architects</span></li>
+<li><i class="fas fa-user"></i><span><strong>Client:</strong> Muzaffar Ali Khan</span></li>
+<li><i class="fas fa-ruler-combined"></i><span><strong>Area:</strong> 500 Syd</span></li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- 10 -->
+<div class="col-md-6 col-lg-4">
+<div class="project-card">
+<div class="project-gallery">
+<img src="f1.jpg" alt="Fatima Shehzad Residency 1" loading="lazy">
+<img src="f2.jpg" alt="Fatima Shehzad Residency 2" loading="lazy">
+<img src="f3.jpg" alt="Fatima Shehzad Residency 3" loading="lazy">
+<img src="f4.jpg" alt="Fatima Shehzad Residency 4" loading="lazy">
+</div>
+<div class="project-info">
+<h3>Fatima Shehzad Residency</h3>
+<ul class="project-meta">
+<li><i class="fas fa-drafting-compass"></i><span><strong>Architect:</strong> Zavia Architecture</span></li>
+<li><i class="fas fa-location-dot"></i><span><strong>Location:</strong> DHA, Karachi</span></li>
+<li><i class="fas fa-user"></i><span><strong>Client:</strong> Miss Fatima Shehzad</span></li>
+</ul>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- IMAGE LIGHTBOX -->
+
+<div class="lightbox" id="lightbox">
+<button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
+<img id="lightboxImage" src="" alt="Project preview">
+</div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+<div class="container">
+<h5>Mushtar Contracting</h5>
+<p>Professional Construction Solutions</p>
+<p>Karachi, Pakistan</p>
+<p>© 2026 Mushtar Contracting</p>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const closeButton = document.getElementById("lightboxClose");
+
+document.querySelectorAll(".project-gallery img").forEach(function(img) {
+    img.addEventListener("click", function() {
+        lightboxImage.src = this.src;
+        lightboxImage.alt = this.alt;
+        lightbox.classList.add("show");
+        document.body.style.overflow = "hidden";
+    });
+});
+
+function closeLightbox() {
+    lightbox.classList.remove("show");
+    lightboxImage.src = "";
+    document.body.style.overflow = "";
+}
+
+closeButton.addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", function(e) {
+    if (e.target === lightbox) {
+        closeLightbox();
+    }
+});
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        closeLightbox();
+    }
+});
+</script>
+
+</body>
+</html>

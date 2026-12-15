@@ -1,0 +1,1555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Calculate an approximate house construction cost in Karachi with Mushtar Contracting's Smart House Estimator.">
+<title>House Construction Estimator | Mushtar Contracting</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #c49a45;
+    --gold-dark: #a87c2e;
+    --dark: #171717;
+    --light: #f7f8fa;
+    --muted: #707070;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--light);
+    color: #222;
+    padding-top: 80px;
+    overflow-x: hidden;
+}
+
+button, input, select { font-family: inherit; }
+
+/* HEADER - SAME SITE-WIDE STYLE */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 80px;
+    z-index: 1030;
+    background: #fff !important;
+    padding: 10px 0;
+    box-shadow: 0 3px 18px rgba(0,0,0,.07);
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #111 !important;
+    white-space: nowrap;
+    margin: 0;
+}
+
+.navbar-brand img {
+    height: 40px;
+    width: auto;
+    max-width: 65px;
+    object-fit: contain;
+}
+
+.navbar .navbar-nav { align-items: center; }
+
+.navbar .nav-link {
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 12px !important;
+    margin: 0;
+    transition: .3s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--gold) !important;
+}
+
+.navbar .nav-link.active {
+    font-weight: 600;
+    border-bottom: 2px solid var(--gold);
+}
+
+.navbar-toggler {
+    border: 1px solid #ddd;
+    padding: 6px 10px;
+    box-shadow: none !important;
+}
+
+/* HERO */
+
+.estimate-hero {
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 75px 15px;
+    background:
+    linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),
+    url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600")
+    center/cover no-repeat;
+}
+
+.hero-content { max-width: 850px; }
+
+.hero-tag {
+    display: inline-block;
+    background: rgba(196,154,69,.18);
+    color: #e9c77f;
+    border: 1px solid rgba(196,154,69,.5);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.estimate-hero h1 {
+    font-size: clamp(32px,5vw,52px);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.estimate-hero p {
+    color: #e5e5e5;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* INTRO */
+
+.intro-section {
+    padding: 55px 0 25px;
+    text-align: center;
+}
+
+.section-title {
+    font-weight: 800;
+    font-size: clamp(25px,4vw,34px);
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* MAIN LAYOUT */
+
+.calculator-section {
+    padding: 25px 0 85px;
+}
+
+.calculator-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.055);
+    margin-bottom: 25px;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.heading-icon {
+    height: 46px;
+    width: 46px;
+    border-radius: 12px;
+    background: #fbf4e7;
+    color: var(--gold-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.card-heading h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.card-heading p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 4px 0 0;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-control,
+.form-select {
+    min-height: 48px;
+    border: 1px solid #e3e5e8;
+    border-radius: 9px;
+    font-size: 13px;
+    box-shadow: none !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--gold);
+}
+
+.field-note {
+    font-size: 11px;
+    color: #888;
+    margin-top: 7px;
+}
+
+/* ROOM ROWS */
+
+.room-list {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 13px;
+}
+
+.room-item {
+    border: 1px solid #ececec;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    transition: .2s;
+}
+
+.room-item:hover {
+    border-color: var(--gold);
+    background: #fffdf9;
+}
+
+.room-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.room-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: #f8f5ef;
+    color: var(--gold-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.room-name {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.room-size {
+    font-size: 10px;
+    color: #888;
+    margin-top: 3px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+.qty-btn {
+    width: 29px;
+    height: 29px;
+    border: 1px solid #e2e2e2;
+    border-radius: 7px;
+    background: #fff;
+    color: #333;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.qty-btn:hover {
+    background: var(--gold);
+    color: white;
+    border-color: var(--gold);
+}
+
+.qty-value {
+    min-width: 17px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.custom-area {
+    margin-top: 20px;
+    padding: 18px;
+    background: #fafafa;
+    border-radius: 12px;
+}
+
+/* FINISHING OPTIONS */
+
+.finish-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+}
+
+.finish-option {
+    position: relative;
+}
+
+.finish-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.finish-option label {
+    display: block;
+    border: 1px solid #e4e4e4;
+    border-radius: 12px;
+    padding: 17px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: .25s;
+    height: 100%;
+}
+
+.finish-option input:checked + label {
+    border: 2px solid var(--gold);
+    background: #fffcf6;
+    box-shadow: 0 5px 18px rgba(196,154,69,.12);
+}
+
+.finish-option label i {
+    font-size: 21px;
+    color: var(--gold-dark);
+    margin-bottom: 10px;
+}
+
+.finish-option label strong {
+    display: block;
+    font-size: 12px;
+}
+
+.finish-option label small {
+    display: block;
+    color: #888;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* LIVE SUMMARY */
+
+.summary-card {
+    background: #171717;
+    color: white;
+    border-radius: 18px;
+    padding: 27px;
+    position: sticky;
+    top: 100px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.15);
+}
+
+.summary-top {
+    font-size: 12px;
+    color: #ccc;
+    margin-bottom: 8px;
+}
+
+.total-price {
+    color: #e9c77f;
+    font-size: clamp(27px,4vw,36px);
+    font-weight: 800;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.total-range {
+    font-size: 11px;
+    color: #bbb;
+    margin-top: 8px;
+}
+
+.summary-divider {
+    height: 1px;
+    background: #393939;
+    margin: 22px 0;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.summary-line span:first-child { color: #ccc; }
+.summary-line strong { text-align: right; }
+
+.summary-note {
+    background: rgba(196,154,69,.12);
+    border: 1px solid rgba(196,154,69,.25);
+    padding: 13px;
+    border-radius: 10px;
+    color: #e9c77f;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.summary-actions {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: #111;
+    border: 1px solid var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 13px;
+    border-radius: 9px;
+    transition: .2s;
+}
+
+.btn-gold:hover {
+    background: #d5ae65;
+    border-color: #d5ae65;
+    color: #111;
+}
+
+.btn-outline-light-custom {
+    border: 1px solid #555;
+    color: white;
+    padding: 12px;
+    border-radius: 9px;
+    background: transparent;
+    font-size: 12px;
+}
+
+.btn-outline-light-custom:hover {
+    background: white;
+    color: #111;
+}
+
+.summary-disclaimer {
+    font-size: 10px;
+    color: #999;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+/* ESTIMATE BREAKDOWN */
+
+.breakdown-section {
+    padding: 25px 0 80px;
+}
+
+.breakdown-box {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.04);
+}
+
+.breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.breakdown-row:last-child { border: none; }
+
+.breakdown-row span:first-child { color: #666; }
+.breakdown-row strong { text-align: right; }
+
+.disclaimer-box {
+    margin-top: 25px;
+    padding: 22px;
+    border-left: 4px solid var(--gold);
+    background: #fff9ee;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #555;
+    line-height: 1.9;
+}
+
+.disclaimer-box strong { color: #222; }
+
+/* CTA */
+
+.cta-section {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 65px 15px;
+}
+
+.cta-section h2 {
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.cta-section p {
+    color: #bbb;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.cta-section a {
+    display: inline-block;
+    margin-top: 15px;
+    background: var(--gold);
+    color: #111;
+    text-decoration: none;
+    padding: 13px 27px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #111;
+    color: white;
+    padding: 45px 0 30px;
+    text-align: center;
+}
+
+.footer h5 { font-weight: 700; margin-bottom: 12px; }
+.footer p { color: #bbb; font-size: 13px; margin-bottom: 8px; }
+
+/* MOBILE */
+
+@media(max-width:991px) {
+    .navbar .navbar-nav {
+        align-items: stretch;
+        padding: 12px 0;
+    }
+
+    .navbar .nav-link {
+        text-align: center;
+        padding: 10px !important;
+    }
+
+    .navbar .nav-link.active {
+        border-bottom: none;
+        background: #f8f5ef;
+        border-radius: 5px;
+    }
+
+    .summary-card { position: static; }
+}
+
+@media(max-width:768px) {
+    .calculator-card { padding: 22px; }
+    .room-list { grid-template-columns: 1fr; }
+    .finish-grid { grid-template-columns: 1fr; }
+    .estimate-hero { min-height: 280px; }
+}
+
+@media(max-width:576px) {
+    body { padding-top: 72px; }
+
+    .navbar { min-height: 72px; }
+
+    .navbar-brand { font-size: 17px; }
+
+    .navbar-brand img { height: 40px; }
+
+    .estimate-hero { padding: 60px 15px; }
+
+    .intro-section { padding: 40px 15px 15px; }
+
+    .calculator-section { padding: 15px 0 55px; }
+
+    .calculator-card {
+        padding: 19px 15px;
+        border-radius: 13px;
+    }
+
+    .card-heading h3 { font-size: 16px; }
+
+    .room-item { padding: 12px; }
+
+    .summary-card { padding: 22px 18px; }
+
+    .breakdown-box { padding: 20px 15px; }
+
+    .breakdown-row { font-size: 11px; }
+
+    .footer { padding: 35px 12px 22px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+<div class="container">
+
+<a class="navbar-brand" href="index.html">
+<img src="logo.jpg" alt="Mushtar Contracting Logo">
+Mushtar Contracting
+</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#navMenu"
+aria-controls="navMenu" aria-expanded="false"
+aria-label="Toggle navigation">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+<li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="estimate.html">Estimate</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+</ul>
+</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="estimate-hero">
+<div class="hero-content">
+
+<div class="hero-tag">
+<i class="fas fa-calculator"></i>
+SMART CONSTRUCTION ESTIMATOR
+</div>
+
+<h1>Plan Your Dream Home</h1>
+
+<p>
+Design your home requirements, select your finishing level
+and discover an approximate construction budget for your
+project in Karachi.
+</p>
+
+</div>
+</section>
+
+<!-- INTRO -->
+
+<section class="intro-section">
+<div class="container">
+
+<h2 class="section-title">House Construction Cost Calculator</h2>
+
+<p class="section-subtitle">
+Customize your home according to your requirements.
+Your estimated budget will update automatically as you make changes.
+</p>
+
+</div>
+</section>
+
+<!-- CALCULATOR -->
+
+<section class="calculator-section">
+<div class="container">
+
+<div class="row g-4">
+
+<!-- LEFT SIDE -->
+
+<div class="col-lg-8">
+
+<!-- PROPERTY DETAILS -->
+
+<div class="calculator-card">
+
+<div class="card-heading">
+<div class="heading-icon"><i class="fas fa-house"></i></div>
+<div>
+<h3>01. Property Details</h3>
+<p>Enter your plot size and construction requirements.</p>
+</div>
+</div>
+
+<div class="row g-3">
+
+<div class="col-md-6">
+<label class="form-label" for="plotSize">Plot Size (Square Yards)</label>
+<select class="form-select" id="plotSize">
+<option value="80">80 Sq. Yards</option>
+<option value="120" selected>120 Sq. Yards</option>
+<option value="160">160 Sq. Yards</option>
+<option value="200">200 Sq. Yards</option>
+<option value="240">240 Sq. Yards</option>
+<option value="400">400 Sq. Yards</option>
+<option value="500">500 Sq. Yards</option>
+<option value="other">Other / Custom</option>
+</select>
+</div>
+
+<div class="col-md-6" id="customPlotWrap" style="display:none;">
+<label class="form-label" for="customPlot">Custom Plot Size (Sq. Yards)</label>
+<input type="number" class="form-control" id="customPlot" min="1" max="10000" value="300">
+</div>
+
+<div class="col-md-6">
+<label class="form-label" for="floors">Number of Floors</label>
+<select class="form-select" id="floors">
+<option value="1">Ground Floor</option>
+<option value="2" selected>Ground + 1</option>
+<option value="3">Ground + 2</option>
+<option value="4">Ground + 3</option>
+<option value="5">Ground + 4</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label class="form-label" for="constructionType">Construction Type</label>
+<select class="form-select" id="constructionType">
+<option value="complete">Complete Construction</option>
+<option value="grey">Grey Structure Only</option>
+</select>
+</div>
+
+</div>
+
+<p class="field-note">
+Plot size is used to check approximate feasibility.
+The actual covered area depends on approved plans and site conditions.
+</p>
+
+</div>
+
+<!-- ROOMS -->
+
+<div class="calculator-card">
+
+<div class="card-heading">
+<div class="heading-icon"><i class="fas fa-door-open"></i></div>
+<div>
+<h3>02. Customize Your Rooms</h3>
+<p>Increase or decrease the number of spaces in your home.</p>
+</div>
+</div>
+
+<div class="room-list" id="roomList">
+
+<div class="room-item" data-room="bedroom" data-area="180">
+<div class="room-info">
+<div class="room-icon"><i class="fas fa-bed"></i></div>
+<div>
+<div class="room-name">Bedrooms</div>
+<div class="room-size">Approx. 180 sq. ft. each</div>
+</div>
+</div>
+<div class="quantity-control">
+<button class="qty-btn" data-action="minus" aria-label="Decrease bedrooms">−</button>
+<span class="qty-value">3</span>
+<button class="qty-btn" data-action="plus" aria-label="Increase bedrooms">+</button>
+</div>
+</div>
+
+<div class="room-item" data-room="drawing" data-area="220">
+<div class="room-info">
+<div class="room-icon"><i class="fas fa-couch"></i></div>
+<div>
+<div class="room-name">Drawing Rooms</div>
+<div class="room-size">Approx. 220 sq. ft. each</div>
+</div>
+</div>
+<div class="quantity-control">
+<button class="qty-btn" data-action="minus" aria-label="Decrease drawing rooms">−</button>
+<span class="qty-value">1</span>
+<button class="qty-btn" data-action="plus" aria-label="Increase drawing rooms">+</button>
+</div>
+</div>
+
+<div class="room-item" data-room="lounge" data-area="250">
+<div class="room-info">
+<div class="room-icon"><i class="fas fa-tv"></i></div>
+<div>
+<div class="room-name">TV Lounges</div>
+<div class="room-size">Approx. 250 sq. ft. each</div>
+</div>
+</div>
+<div class="quantity-control">
+<button class="qty-btn" data-action="minus" aria-label="Decrease lounges">−</button>
+<span class="qty-value">1</span>
+<button class="qty-btn" data-action="plus" aria-label="Increase lounges">+</button>
+</div>
+</div>
+
+<div class="room-item" data-room="kitchen" data-area="140">
+<div class="room-info">
+<div class="room-icon"><i class="fas fa-utensils"></i></div>
+<div>
+<div class="room-name">Kitchens</div>
+<div class="room-size">Approx. 140 sq. ft. each</div>
+</div>
+</div>
+<div class="quantity-control">
+<button class="qty-btn" data-action="minus" aria-label="Decrease kitchens">−</button>
+<span class="qty-value">1</span>
+<button class="qty-btn" data-action="plus" aria-label="Increase kitchens">+</button>
+</div>
+</div>
+
+<div class="room-item" data-room="washroom" data-area="55">
+<div class="room-info">
+<div class="room-icon"><i class="fas fa-bath"></i></div>
+<div>
+<div class="room-name">Washrooms</div>
+<div class="room-size">Approx. 55 sq. ft. each</div>
+</div>
+</div>
+<div class="quantity-control">
+<button class="qty-btn" data-action="minus" aria-label="Decrease washrooms">−</button>
+<span class="qty-value">3</span>
+<button class="qty-btn" data-action="plus" aria-label="Increase washrooms">+</button>
+</div>
+</div>
+
+<div class="room-item" data-room="guest" data-area="150">
+<div class="room-info">
+<div class="room-icon"><i class="fas fa-user-friends"></i></div>
+<div>
+<div class="room-name">Guest Rooms</div>
+<div class="room-size">Approx. 150 sq. ft. each</div>
+</div>
+</div>
+<div class="quantity-control">
+<button class="qty-btn" data-action="minus" aria-label="Decrease guest rooms">−</button>
+<span class="qty-value">0</span>
+<button class="qty-btn" data-action="plus" aria-label="Increase guest rooms">+</button>
+</div>
+</div>
+
+<div class="room-item" data-room="servant" data-area="100">
+<div class="room-info">
+<div class="room-icon"><i class="fas fa-user"></i></div>
+<div>
+<div class="room-name">Servant Rooms</div>
+<div class="room-size">Approx. 100 sq. ft. each</div>
+</div>
+</div>
+<div class="quantity-control">
+<button class="qty-btn" data-action="minus" aria-label="Decrease servant rooms">−</button>
+<span class="qty-value">0</span>
+<button class="qty-btn" data-action="plus" aria-label="Increase servant rooms">+</button>
+</div>
+</div>
+
+<div class="room-item" data-room="store" data-area="60">
+<div class="room-info">
+<div class="room-icon"><i class="fas fa-box"></i></div>
+<div>
+<div class="room-name">Store Rooms</div>
+<div class="room-size">Approx. 60 sq. ft. each</div>
+</div>
+</div>
+<div class="quantity-control">
+<button class="qty-btn" data-action="minus" aria-label="Decrease store rooms">−</button>
+<span class="qty-value">0</span>
+<button class="qty-btn" data-action="plus" aria-label="Increase store rooms">+</button>
+</div>
+</div>
+
+<div class="room-item" data-room="balcony" data-area="80">
+<div class="room-info">
+<div class="room-icon"><i class="fas fa-building"></i></div>
+<div>
+<div class="room-name">Balconies</div>
+<div class="room-size">Approx. 80 sq. ft. each</div>
+</div>
+</div>
+<div class="quantity-control">
+<button class="qty-btn" data-action="minus" aria-label="Decrease balconies">−</button>
+<span class="qty-value">1</span>
+<button class="qty-btn" data-action="plus" aria-label="Increase balconies">+</button>
+</div>
+</div>
+
+<div class="room-item" data-room="terrace" data-area="100">
+<div class="room-info">
+<div class="room-icon"><i class="fas fa-sun"></i></div>
+<div>
+<div class="room-name">Covered Terrace Areas</div>
+<div class="room-size">Approx. 100 sq. ft. each</div>
+</div>
+</div>
+<div class="quantity-control">
+<button class="qty-btn" data-action="minus" aria-label="Decrease terraces">−</button>
+<span class="qty-value">0</span>
+<button class="qty-btn" data-action="plus" aria-label="Increase terraces">+</button>
+</div>
+</div>
+
+</div>
+
+<div class="custom-area">
+<label class="form-label" for="extraArea">
+<i class="fas fa-plus-circle text-warning"></i>
+Additional Custom Covered Area (Sq. Ft.)
+</label>
+<input type="number" id="extraArea" class="form-control" min="0" max="100000" value="0">
+<p class="field-note mb-0">
+Use this for extra spaces not listed above. Enter only additional covered floor area.
+</p>
+</div>
+
+</div>
+
+<!-- FINISHING -->
+
+<div class="calculator-card">
+
+<div class="card-heading">
+<div class="heading-icon"><i class="fas fa-gem"></i></div>
+<div>
+<h3>03. Select Finishing Quality</h3>
+<p>Choose the level of construction and finishing you prefer.</p>
+</div>
+</div>
+
+<div class="finish-grid">
+
+<div class="finish-option">
+<input type="radio" name="finish" id="standard" value="8500" checked>
+<label for="standard">
+<i class="fas fa-house"></i>
+<strong>Standard</strong>
+<small>Quality local materials and fittings</small>
+</label>
+</div>
+
+<div class="finish-option">
+<input type="radio" name="finish" id="premium" value="10500">
+<label for="premium">
+<i class="fas fa-star"></i>
+<strong>Premium</strong>
+<small>Better tiles, fittings and woodwork</small>
+</label>
+</div>
+
+<div class="finish-option">
+<input type="radio" name="finish" id="luxury" value="13500">
+<label for="luxury">
+<i class="fas fa-crown"></i>
+<strong>Luxury</strong>
+<small>High-end finishes and specifications</small>
+</label>
+</div>
+
+</div>
+
+<p class="field-note mt-3">
+Rates are indicative planning assumptions per square foot of covered area.
+Grey structure is calculated separately.
+</p>
+
+</div>
+
+</div>
+
+<!-- RIGHT SIDE -->
+
+<div class="col-lg-4">
+
+<div class="summary-card">
+
+<div class="summary-top">
+<i class="fas fa-calculator"></i>
+YOUR LIVE ESTIMATED BUDGET
+</div>
+
+<div class="total-price" id="totalPrice">Rs. 0</div>
+
+<div class="total-range" id="priceRange">
+Estimated budget range
+</div>
+
+<div class="summary-divider"></div>
+
+<div class="summary-line">
+<span>Covered Area</span>
+<strong id="coveredArea">0 Sq. Ft.</strong>
+</div>
+
+<div class="summary-line">
+<span>Plot Size</span>
+<strong id="plotSummary">120 Sq. Yards</strong>
+</div>
+
+<div class="summary-line">
+<span>Floors</span>
+<strong id="floorSummary">Ground + 1</strong>
+</div>
+
+<div class="summary-line">
+<span>Finishing</span>
+<strong id="finishSummary">Standard</strong>
+</div>
+
+<div class="summary-divider"></div>
+
+<div class="summary-line">
+<span>Grey Structure</span>
+<strong id="greyPrice">Rs. 0</strong>
+</div>
+
+<div class="summary-line">
+<span>Finishing Cost</span>
+<strong id="finishPrice">Rs. 0</strong>
+</div>
+
+<div class="summary-line">
+<span>Estimated Rate / Sq. Ft.</span>
+<strong id="rateSummary">Rs. 0</strong>
+</div>
+
+<div class="summary-note">
+<i class="fas fa-info-circle"></i>
+This is an automatically generated preliminary estimate, not a final quotation.
+</div>
+
+<div class="summary-actions">
+
+<button class="btn btn-gold" id="whatsappBtn">
+<i class="fab fa-whatsapp"></i>
+Share Estimate on WhatsApp
+</button>
+
+<button class="btn btn-outline-light-custom" id="printBtn">
+<i class="fas fa-print"></i>
+Print / Save Estimate
+</button>
+
+<button class="btn btn-outline-light-custom" id="resetBtn">
+<i class="fas fa-rotate-left"></i>
+Reset Calculator
+</button>
+
+</div>
+
+<div class="summary-disclaimer">
+Final construction cost will be determined after reviewing
+architectural drawings, structural requirements, specifications
+and site conditions.
+</div>
+
+</div>
+
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- BREAKDOWN -->
+
+<section class="breakdown-section">
+<div class="container">
+
+<div class="text-center mb-4">
+<h2 class="section-title">Your Estimated Cost Breakdown</h2>
+<p class="section-subtitle">
+A transparent overview of your selected construction requirements.
+</p>
+</div>
+
+<div class="breakdown-box">
+
+<div class="breakdown-row">
+<span>Estimated Covered Area</span>
+<strong id="breakArea">0 Sq. Ft.</strong>
+</div>
+
+<div class="breakdown-row">
+<span>Grey Structure Cost</span>
+<strong id="breakGrey">Rs. 0</strong>
+</div>
+
+<div class="breakdown-row">
+<span>Finishing Cost</span>
+<strong id="breakFinish">Rs. 0</strong>
+</div>
+
+<div class="breakdown-row">
+<span>Estimated Total Construction Cost</span>
+<strong id="breakTotal">Rs. 0</strong>
+</div>
+
+<div class="disclaimer-box">
+<strong>
+Important Estimate Disclaimer
+</strong>
+<br>
+These rates and amounts are approximate, AI-assisted
+preliminary estimates generated for budgeting and planning purposes
+based on indicative Karachi market assumptions. They are not an
+official quotation, fixed price, contractual commitment or guaranteed
+market rate.
+
+Actual rates may vary depending on material brands and grades,
+labour charges, architectural and structural drawings, soil conditions,
+design complexity, location and market fluctuations.
+
+<strong>
+Final rates and the total project cost will be determined only
+after detailed discussion, site assessment, review of drawings
+and mutually agreed specifications with Mushtar Contracting.
+</strong>
+
+Land cost, government approvals, design fees, utility connections,
+furniture, appliances and other excluded works are not included
+unless specifically agreed.
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta-section">
+<div class="container">
+
+<h2>Ready to Build Your Dream Home?</h2>
+
+<p>
+Let our team discuss your requirements and prepare
+a more detailed construction estimate for your project.
+</p>
+
+<a href="contact.html">
+<i class="fas fa-paper-plane"></i>
+Discuss Your Project
+</a>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+<div class="container">
+<h5>Mushtar Contracting</h5>
+<p>Professional Construction Solutions</p>
+<p>Karachi, Pakistan</p>
+<p>© 2026 Mushtar Contracting</p>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+/* ==================================
+   CONSTRUCTION ESTIMATOR
+================================== */
+
+const GREY_RATE = 3800;
+
+const DEFAULT_ROOMS = {
+    bedroom: 3,
+    drawing: 1,
+    lounge: 1,
+    kitchen: 1,
+    washroom: 3,
+    guest: 0,
+    servant: 0,
+    store: 0,
+    balcony: 1,
+    terrace: 0
+};
+
+const $ = id => document.getElementById(id);
+
+const money = value =>
+    "Rs. " + Math.round(value).toLocaleString("en-PK");
+
+function getRoomArea() {
+    let total = 0;
+
+    document.querySelectorAll(".room-item").forEach(item => {
+        const count = Number(item.querySelector(".qty-value").textContent);
+        const area = Number(item.dataset.area);
+
+        total += count * area;
+    });
+
+    return total;
+}
+
+function getPlotSize() {
+    const value = $("plotSize").value;
+
+    if (value === "other") {
+        return Math.max(1, Math.min(10000,
+            Number($("customPlot").value) || 1
+        ));
+    }
+
+    return Number(value);
+}
+
+function getFinishRate() {
+    return Number(
+        document.querySelector('input[name="finish"]:checked').value
+    );
+}
+
+function getFinishName() {
+    return document.querySelector('input[name="finish"]:checked')
+        .id.charAt(0).toUpperCase() +
+        document.querySelector('input[name="finish"]:checked')
+        .id.slice(1);
+}
+
+function calculateEstimate() {
+
+    const plot = getPlotSize();
+    const floors = Number($("floors").value);
+    const extra = Math.max(0, Math.min(100000,
+        Number($("extraArea").value) || 0
+    ));
+
+    const roomsArea = getRoomArea();
+
+    /*
+      Add 22% estimated allowance for:
+      internal circulation, passages, staircases
+      and common covered spaces.
+
+      This is a planning assumption, not a measured floor plan.
+    */
+
+    const coveredArea = Math.ceil(
+        (roomsArea * 1.22) + extra
+    );
+
+    const constructionType = $("constructionType").value;
+    const finishRate = getFinishRate();
+
+    const greyCost = coveredArea * GREY_RATE;
+
+    const completeCost = coveredArea * finishRate;
+
+    const finishingCost = Math.max(0, completeCost - greyCost);
+
+    const total = constructionType === "grey"
+        ? greyCost
+        : completeCost;
+
+    const lower = total * 0.93;
+    const upper = total * 1.07;
+
+    const plotCapacity = plot * 9 * 0.75 * floors;
+
+    /* LIVE SUMMARY */
+
+    $("totalPrice").textContent = money(total);
+
+    $("priceRange").textContent =
+        money(lower) + " – " + money(upper);
+
+    $("coveredArea").textContent =
+        coveredArea.toLocaleString("en-PK") + " Sq. Ft.";
+
+    $("plotSummary").textContent = plot + " Sq. Yards";
+
+    $("floorSummary").textContent =
+        floors === 1 ? "Ground Floor" : "Ground + " + (floors - 1);
+
+    $("finishSummary").textContent =
+        constructionType === "grey" ? "Grey Structure" : getFinishName();
+
+    $("greyPrice").textContent = money(greyCost);
+
+    $("finishPrice").textContent =
+        constructionType === "grey" ? "Not included" : money(finishingCost);
+
+    $("rateSummary").textContent =
+        constructionType === "grey"
+        ? money(GREY_RATE)
+        : money(finishRate);
+
+    /* BREAKDOWN */
+
+    $("breakArea").textContent =
+        coveredArea.toLocaleString("en-PK") + " Sq. Ft.";
+
+    $("breakGrey").textContent = money(greyCost);
+
+    $("breakFinish").textContent =
+        constructionType === "grey" ? "Not included" : money(finishingCost);
+
+    $("breakTotal").textContent = money(total);
+
+    /* PLOT FEASIBILITY NOTICE */
+
+    const note = document.querySelector(".summary-note");
+
+    if (coveredArea > plotCapacity) {
+        note.innerHTML =
+            '<i class="fas fa-exclamation-triangle"></i> ' +
+            'Your selected room area exceeds the assumed plot coverage. ' +
+            'Please review your layout and obtain a feasibility check.';
+    } else {
+        note.innerHTML =
+            '<i class="fas fa-info-circle"></i> ' +
+            'This is an automatically generated preliminary estimate, ' +
+            'not a final quotation.';
+    }
+
+    window.currentEstimate = {
+        plot,
+        floors,
+        coveredArea,
+        greyCost,
+        finishingCost,
+        total,
+        lower,
+        upper,
+        constructionType,
+        finishName: getFinishName(),
+        rate: constructionType === "grey" ? GREY_RATE : finishRate
+    };
+}
+
+/* ==================================
+   ROOM QUANTITY CONTROLS
+================================== */
+
+$("roomList").addEventListener("click", function(e) {
+
+    const button = e.target.closest("button[data-action]");
+
+    if (!button) return;
+
+    const item = button.closest(".room-item");
+    const value = item.querySelector(".qty-value");
+
+    let count = Number(value.textContent);
+
+    if (button.dataset.action === "plus") {
+        count = Math.min(20, count + 1);
+    }
+
+    if (button.dataset.action === "minus") {
+        count = Math.max(0, count - 1);
+    }
+
+    value.textContent = count;
+
+    calculateEstimate();
+});
+
+/* ==================================
+   ALL INPUTS
+================================== */
+
+document.querySelectorAll(
+    "#plotSize, #customPlot, #floors, #constructionType, #extraArea, input[name='finish']"
+).forEach(input => {
+
+    input.addEventListener("input", calculateEstimate);
+    input.addEventListener("change", calculateEstimate);
+
+});
+
+/* CUSTOM PLOT */
+
+$("plotSize").addEventListener("change", function() {
+
+    $("customPlotWrap").style.display =
+        this.value === "other" ? "block" : "none";
+
+    calculateEstimate();
+
+});
+
+/* ==================================
+   WHATSAPP SHARE
+================================== */
+
+$("whatsappBtn").addEventListener("click", function() {
+
+    const e = window.currentEstimate;
+
+    const message =
+`*MUSHTAR CONTRACTING*
+SMART HOUSE CONSTRUCTION ESTIMATE
+
+Plot Size: ${e.plot} Sq. Yards
+Floors: ${e.floors}
+Covered Area: ${e.coveredArea.toLocaleString("en-PK")} Sq. Ft.
+Construction: ${e.constructionType === "grey" ? "Grey Structure Only" : "Complete Construction"}
+Finishing: ${e.constructionType === "grey" ? "Not Included" : e.finishName}
+
+Grey Structure: ${money(e.greyCost)}
+Finishing: ${e.constructionType === "grey" ? "Not Included" : money(e.finishingCost)}
+
+*Estimated Total: ${money(e.total)}*
+Estimated Range: ${money(e.lower)} - ${money(e.upper)}
+
+NOTE:
+This is an approximate AI-assisted planning estimate, not a final quotation. Final rates will be confirmed after discussion, site assessment, drawings and agreed specifications.
+
+Generated through Mushtar Contracting Website.`;
+
+    const url =
+        "https://wa.me/923218231689?text=" +
+        encodeURIComponent(message);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+
+});
+
+/* ==================================
+   PRINT ESTIMATE
+================================== */
+
+$("printBtn").addEventListener("click", function() {
+
+    calculateEstimate();
+
+    window.print();
+
+});
+
+/* ==================================
+   RESET
+================================== */
+
+$("resetBtn").addEventListener("click", function() {
+
+    document.querySelectorAll(".room-item").forEach(item => {
+
+        const key = item.dataset.room;
+
+        item.querySelector(".qty-value").textContent =
+            DEFAULT_ROOMS[key] ?? 0;
+
+    });
+
+    $("plotSize").value = "120";
+    $("customPlot").value = "300";
+    $("customPlotWrap").style.display = "none";
+    $("floors").value = "2";
+    $("constructionType").value = "complete";
+    $("extraArea").value = "0";
+
+    $("standard").checked = true;
+
+    calculateEstimate();
+
+});
+
+/* INITIAL CALCULATION */
+
+calculateEstimate();
+
+</script>
+
+<style>
+
+/* PRINT FRIENDLY */
+
+@media print {
+
+    body {
+        padding: 0;
+        background: white;
+    }
+
+    .navbar,
+    .estimate-hero,
+    .intro-section,
+    .calculator-section,
+    .cta-section,
+    .footer,
+    .summary-actions {
+        display: none !important;
+    }
+
+    .breakdown-section {
+        padding: 20px 0;
+    }
+
+    .breakdown-box {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+    .disclaimer-box {
+        background: white;
+    }
+
+}
+
+</style>
+
+</body>
+</html>

@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Explore residential, commercial, industrial and infrastructure services by Mushtar Contracting.">
+<title>Services | Mushtar Contracting</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    padding-top: 80px;
+    overflow-x: hidden;
+    background: #f8f9fa;
+    color: #222;
+}
+
+/* SHARED HEADER */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 80px;
+    z-index: 1030;
+    background: #fff !important;
+    padding: 10px 0;
+    box-shadow: 0 3px 18px rgba(0,0,0,0.07);
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #111 !important;
+    white-space: nowrap;
+    margin: 0;
+}
+
+.navbar-brand img {
+    height: 40px;
+    width: auto;
+    max-width: 65px;
+    object-fit: contain;
+}
+
+.navbar .navbar-nav {
+    align-items: center;
+}
+
+.navbar .nav-link {
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 12px !important;
+    margin: 0;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #c49a45;
+}
+
+.navbar .nav-link.active {
+    color: #c49a45 !important;
+    font-weight: 600;
+    border-bottom: 2px solid #c49a45;
+}
+
+.navbar-toggler {
+    border: 1px solid #ddd;
+    padding: 6px 10px;
+    box-shadow: none !important;
+}
+
+/* SECTION */
+
+.section {
+    padding: 75px 0;
+}
+
+/* PAGE HEADING */
+
+.heading-card {
+    min-height: 190px;
+    background:
+    linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+    url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1400')
+    center/cover no-repeat;
+
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 50px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.heading-card h1 {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(30px, 5vw, 45px);
+    font-weight: 800;
+    color: white;
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 15px;
+    margin: 0;
+}
+
+/* SERVICE BOX */
+
+.service-box {
+    height: 280px;
+    color: white;
+    display: flex;
+    align-items: flex-end;
+    padding: 22px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    isolation: isolate;
+    transition: 0.35s ease;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.09);
+}
+
+.service-box:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 35px rgba(0,0,0,0.15);
+}
+
+.service-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.12));
+    z-index: -1;
+    transition: 0.3s;
+}
+
+.service-box > div {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.service-card {
+    background: rgba(255,255,255,0.96);
+    color: #333;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.9;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+/* FOOTER */
+
+.footer {
+    background: #111;
+    color: white;
+    padding: 45px 0 30px;
+    text-align: center;
+}
+
+.footer h5 {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.footer p {
+    color: #bbb;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 991px) {
+    .navbar .navbar-nav {
+        align-items: stretch;
+        padding: 12px 0;
+    }
+
+    .navbar .nav-link {
+        text-align: center;
+        padding: 10px !important;
+    }
+
+    .navbar .nav-link.active {
+        border-bottom: none;
+        background: #f8f5ef;
+        border-radius: 5px;
+    }
+
+    .service-box {
+        height: 260px;
+    }
+}
+
+@media(max-width: 768px) {
+    .section {
+        padding: 55px 0;
+    }
+
+    .heading-card {
+        min-height: 150px;
+        margin-bottom: 35px;
+    }
+
+    .service-box {
+        height: 240px;
+        font-size: 1rem;
+    }
+}
+
+@media(max-width: 576px) {
+    body {
+        padding-top: 72px;
+    }
+
+    .navbar {
+        min-height: 72px;
+    }
+
+    .navbar-brand {
+        font-size: 17px;
+    }
+
+    .navbar-brand img {
+        height: 40px;
+    }
+
+    .section {
+        padding: 42px 0;
+    }
+
+    .heading-card {
+        min-height: 125px;
+        border-radius: 10px;
+        margin-bottom: 28px;
+    }
+
+    .heading-card h1 {
+        font-size: 28px;
+    }
+
+    .service-box {
+        height: 210px;
+        padding: 17px;
+    }
+
+    .service-card {
+        font-size: 11px;
+        padding: 9px 11px;
+        line-height: 1.8;
+    }
+
+    .footer {
+        padding: 35px 12px 22px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+<div class="container">
+
+<a class="navbar-brand" href="index.html">
+<img src="logo.jpg" alt="Mushtar Contracting Logo">
+Mushtar Contracting
+</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navMenu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link active" aria-current="page" href="services.html">Services</a></li>
+<li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="estimate.html">Estimator</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+</ul>
+</div>
+
+</div>
+</nav>
+
+<!-- CONTENT -->
+<section class="section">
+<div class="container">
+
+<div class="heading-card">
+<h1>Our Services</h1>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-4 col-sm-6">
+<div class="service-box" style="background-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e')">
+<div>
+<span>Residential Construction</span>
+<div class="service-card">
+• Villas & Houses<br>
+• Interior & Exterior Works<br>
+• Turnkey Projects
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 col-sm-6">
+<div class="service-box" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab')">
+<div>
+<span>Commercial Buildings</span>
+<div class="service-card">
+• Offices & Plazas<br>
+• Retail Spaces<br>
+• Mixed-use Buildings
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 col-sm-6">
+<div class="service-box" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd')">
+<div>
+<span>Industrial Projects</span>
+<div class="service-card">
+• Factories<br>
+• Warehouses<br>
+• Production Units
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 col-sm-6">
+<div class="service-box" style="background-image:url('https://tse4.mm.bing.net/th/id/OIP.cFQCLFxEd_GC_QSsAhjeYgHaEH')">
+<div>
+<span>Infrastructure Works</span>
+<div class="service-card">
+• Roads & Drainage<br>
+• Site Development<br>
+• Utility Installations
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 col-sm-6">
+<div class="service-box" style="background-image:url('https://images.unsplash.com/photo-1479839672679-a46483c0e7c8')">
+<div>
+<span>Renovation & Remodeling</span>
+<div class="service-card">
+• Structural Upgrades<br>
+• Interior Renovations<br>
+• Modernization Works
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-4 col-sm-6">
+<div class="service-box" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd')">
+<div>
+<span>Project Management</span>
+<div class="service-card">
+• Planning & Scheduling<br>
+• Cost Control<br>
+• Quality Supervision
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="container">
+<h5>Mushtar Contracting</h5>
+<p>Professional Construction Solutions</p>
+<p>Karachi, Pakistan</p>
+<p>© 2026 Mushtar Contracting</p>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
