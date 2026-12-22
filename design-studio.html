@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Mushtar Contracting AI Home Design Studio">
+<title>AI Home Design Studio | Mushtar Contracting</title>
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+:root{--gold:#c49a45;--gold2:#a77c2e;--ink:#191919;--muted:#777;--line:#e9e9e9;--bg:#f7f8fa}
+*{box-sizing:border-box}body{margin:0;padding-top:76px;background:var(--bg);color:#252525;font-family:"DM Sans",sans-serif}button,a{font:inherit}a{text-decoration:none}.nav{position:fixed;z-index:10;top:0;left:0;right:0;height:76px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 20px #00000008}.navin{width:min(1240px,92%);height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font:800 18px Manrope}.brand img{width:43px;height:43px;object-fit:contain}.navlinks{display:flex;gap:9px}.btn{border:1px solid transparent;border-radius:7px;padding:11px 15px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.btn:disabled{opacity:.5;cursor:wait}.dark{background:#191919;color:white}.gold{background:var(--gold);color:#171717}.light{background:white;color:#333;border-color:#e4e4e4}.wrap{width:min(1240px,92%);margin:auto}.hero{padding:42px 0 24px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold2);font-weight:800}.hero h1{font:800 clamp(30px,5vw,45px)/1.2 Manrope;margin:12px 0;color:#171717;letter-spacing:-1.4px}.hero h1 span{color:var(--gold2)}.hero p{max-width:690px;color:var(--muted);font-size:13px;line-height:1.8}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;margin:15px 0 32px}.stat,.card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 20px #00000005}.stat{padding:15px}.stat small{display:block;color:#888;font-size:10px;font-weight:800;text-transform:uppercase}.stat strong{display:block;margin-top:7px;font-size:13px;overflow-wrap:anywhere}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:32px 0 15px}.heading h2{font:800 21px Manrope;margin:0}.heading p{font-size:12px;color:#888;margin:5px 0 0}.tag{font-size:9px;letter-spacing:1px;font-weight:800;color:#89631f;background:#f7eedc;padding:7px 10px;border-radius:5px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}.viewer{overflow:hidden}.vtop{display:flex;align-items:center;justify-content:space-between;padding:16px 19px;border-bottom:1px solid var(--line);gap:10px}.vtop strong{font-size:14px}.pill{font-size:9px;font-weight:800;letter-spacing:.6px;background:#f1f1f1;color:#777;padding:6px 9px;border-radius:5px}.pill.ok{background:#eaf5ed;color:#36744b}.preview{position:relative;min-height:390px;padding:20px;display:grid;place-items:center;background:radial-gradient(ellipse,#f4f1e9,#dedbd3)}.preview img{display:none;max-width:100%;width:100%;max-height:590px;object-fit:contain;border-radius:5px}.empty{text-align:center;max-width:370px;padding:22px}.empty i{font-size:34px;color:var(--gold2);margin-bottom:17px}.empty h3{font:800 18px Manrope;margin:0 0 8px}.empty p{font-size:12px;line-height:1.8;color:#777;margin:0}.floorbar{display:flex;align-items:center;justify-content:center;gap:22px;padding:15px;border-top:1px solid var(--line)}.arrow{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer}.arrow:disabled{opacity:.3}.floorlabel{text-align:center;font-weight:800;font-size:13px;min-width:140px}.floorlabel small{display:block;color:#888;font-size:10px;font-weight:500;margin-top:4px}.dots{display:flex;justify-content:center;gap:7px;padding:0 15px 16px;flex-wrap:wrap}.dot{width:23px;height:6px;border:0;border-radius:8px;background:#ddd;padding:0}.dot.active{background:var(--gold)}.actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 17px}.actions .btn{flex:1}.details{padding:20px}.details h3{font:800 16px Manrope;margin:0 0 7px}.details>p{font-size:11px;color:#888;line-height:1.7;margin:0 0 14px}.rowdata{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #eee;font-size:11px}.rowdata span{color:#888}.rowdata strong{text-align:right}.rooms{padding:12px;background:#f8f8f8;border-radius:8px;margin-top:13px;font-size:10px;line-height:1.8;color:#777}.rooms b{display:block;color:#222;margin-bottom:5px}.wide{width:100%;margin-top:16px;padding:13px}.status{font-size:11px;line-height:1.6;color:#777;min-height:24px;margin-top:10px}.panel{padding:21px;margin:30px 0}.panel h2{font:800 19px Manrope;margin:0}.panel p{font-size:12px;color:#888;line-height:1.7}.panel textarea{width:100%;min-height:95px;padding:13px;border:1px solid #ddd;border-radius:8px;background:#fafafa;resize:vertical;font:12px "DM Sans"}.panelbottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:11px}.panelbottom small{font-size:10px;color:#888}.exterior{overflow:hidden;margin-bottom:35px}.extpreview{position:relative;min-height:280px;padding:18px;display:grid;place-items:center;background:linear-gradient(135deg,#eeeae2,#dedbd3)}.extpreview img{display:none;width:100%;max-height:550px;object-fit:contain}.extinfo{padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.extinfo h3{font:800 16px Manrope;margin:0}.extinfo p{font-size:11px;color:#888;margin:5px 0 0}.gallery{padding:20px;margin:30px 0 40px}.galleryhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.gallery h2{font:800 19px Manrope;margin:0}.gallerygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:15px}.gitem{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}.gitem img{width:100%;height:130px;object-fit:contain;background:#eee}.gitem div{padding:9px;font-size:11px;font-weight:700}.gitem button{margin:0 9px 10px}footer{text-align:center;padding:22px;background:#fff;border-top:1px solid var(--line);font-size:11px;color:#888}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.details{order:-1}}@media(max-width:600px){body{padding-top:67px}.nav{height:67px}.brand{font-size:14px}.brand img{width:36px;height:36px}.btn{padding:9px 11px;font-size:10px}.hero{padding-top:28px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:12px}.preview{min-height:270px;padding:10px}.actions .btn{flex-basis:100%}.extinfo{align-items:flex-start;flex-direction:column}.panel{padding:16px}}
+
+:root{--gold:#c49a45;--gold2:#98702c;--ink:#171717;--muted:#737373;--line:#e8e6e1;--bg:#f5f6f8;--surface:#fff;--soft:#faf8f3}
+body{background:linear-gradient(180deg,#fbfbfa 0,#f4f5f7 420px);color:#242424}
+.nav{backdrop-filter:blur(14px);background:#ffffffed}
+.brand{letter-spacing:-.35px}.brand span{font-size:17px}
+.btn{border-radius:9px;min-height:40px}.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 7px 18px #00000012}
+.gold{background:linear-gradient(135deg,#d5b36e,#bd9140);color:#171717}
+.dark{background:#171717}.light{border-color:#e6e3dc}
+.hero{padding-top:50px}.hero h1{letter-spacing:-1.8px}.hero p{font-size:13.5px}
+.stat,.card{border-radius:15px;box-shadow:0 8px 28px #1c243008}
+.stat{padding:17px 18px}.stat small{letter-spacing:.8px}.stat strong{font:800 14px Manrope}
+.heading{margin-top:36px}.heading h2{letter-spacing:-.5px}
+.workspace{grid-template-columns:minmax(0,1fr) 330px;gap:20px}
+.viewer{border-radius:16px}.vtop{padding:18px 21px}.vtop strong{font:800 14px Manrope}
+.preview{min-height:430px;background:radial-gradient(ellipse at center,#faf8f3,#e5e1d8)}
+.preview img{max-height:650px;object-fit:contain}
+.floorbar{padding:17px}.arrow{width:42px;height:42px;transition:.2s}.arrow:hover:not(:disabled){border-color:var(--gold);color:var(--gold2)}
+.floorlabel{font:800 14px Manrope}.dots{padding-bottom:18px}.dot{height:7px;width:25px;cursor:pointer}
+.actions{padding:0 18px 19px}.actions .btn{min-height:43px}
+.details{padding:22px;border-radius:16px;position:sticky;top:94px}
+.details h3{font-size:17px}.details>p{font-size:11.5px}
+.rowdata{font-size:11.5px}.rooms{background:#faf9f6;border:1px solid #efede7;font-size:11px}
+.floor-spec{margin:0 18px 18px;padding:15px 16px;border:1px solid #eee9df;border-radius:12px;background:#fff}
+.floor-spec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.floor-spec-head strong{font:800 12px Manrope;color:#242424}
+.floor-spec-head span{font-size:10px;color:#8a6a30;background:#f8f1e3;padding:6px 9px;border-radius:20px;font-weight:800}
+.floor-spec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.floor-spec-item{padding:10px;border-radius:9px;background:#f8f8f7;border:1px solid #efefec;min-width:0}
+.floor-spec-item b{display:block;font:800 14px Manrope;color:#252525}
+.floor-spec-item small{display:block;color:#858585;font-size:9px;margin-top:3px}
+.floor-spec-empty{font-size:11px;color:#858585;line-height:1.7}
+.floor-room-list{display:grid;gap:8px}
+.floor-room-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #efeee9;font-size:10.5px}
+.floor-room-row:last-child{border:0}.floor-room-row span{color:#666}.floor-room-row b{color:#222}
+.project-floor-list{display:grid;gap:9px;margin-top:11px}
+.project-floor{padding:10px 11px;border:1px solid #efede8;border-radius:9px;background:#fff}
+.project-floor-head{display:flex;justify-content:space-between;gap:8px;font-size:10px;font-weight:800;color:#333}
+.project-floor small{display:block;margin-top:5px;font-size:10px;line-height:1.6;color:#777}
+.status{overflow-wrap:anywhere}
+.panel,.gallery{border-radius:15px}.panel textarea{border-color:#e6e3dc;background:#fcfcfb;line-height:1.6}
+.extpreview{background:radial-gradient(ellipse,#f8f6f0,#e2ded5)}
+.gitem{border-radius:11px}.gitem img{background:#f3f2ef}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #c49a4566;outline-offset:2px}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.details{position:static;order:-1}.floor-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero{padding-top:32px}.hero h1{letter-spacing:-1px}.preview{min-height:280px}.floor-spec{margin:0 10px 14px;padding:12px}.floor-spec-grid{gap:7px}.floor-spec-item{padding:9px}.details{padding:17px}.brand span{font-size:14px}}
+
+
+.coordination-card{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:center;margin:8px 0 28px;padding:19px 21px;border:1px solid #e9e2d4;border-radius:15px;background:linear-gradient(120deg,#fffdf8,#fff 70%);box-shadow:0 8px 28px #1c243008}
+.coordination-copy{display:flex;gap:13px;align-items:flex-start}
+.coordination-icon{flex:0 0 39px;width:39px;height:39px;display:grid;place-items:center;border-radius:11px;background:#f5ecd9;color:#99702c}
+.coordination-copy strong{display:block;font:800 13px Manrope;color:#222;margin:1px 0 5px}
+.coordination-copy p{font-size:11px;line-height:1.65;color:#777;margin:0}
+.coordination-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.coordination-point{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid #efede7;border-radius:8px;background:#fff;font-size:10px;font-weight:700;color:#555}
+.coordination-point i{color:#a77c2e;font-size:11px}
+.coordination-note{grid-column:1/-1;padding-top:10px;border-top:1px solid #eee9df;color:#8a806e;font-size:9px;line-height:1.6}
+.generation-note{margin:12px 0 0;padding:10px 11px;border-radius:8px;background:#faf8f2;border:1px solid #eee7d8;color:#796a4c;font-size:10px;line-height:1.65}
+@media(max-width:700px){.coordination-card{grid-template-columns:1fr;padding:15px}.coordination-points{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.coordination-points{grid-template-columns:1fr}}
+
+
+/* GLOBAL GENERATION OVERLAY */
+.studio-loader{position:fixed;inset:0;z-index:20000;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(13,15,18,.72);backdrop-filter:blur(8px)}
+.studio-loader.show{display:flex}
+.studio-loader-card{width:min(430px,100%);padding:34px 28px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:#17191d;color:#fff;text-align:center;box-shadow:0 24px 90px rgba(0,0,0,.35)}
+.studio-loader-spinner{width:54px;height:54px;margin:0 auto 18px;border:4px solid rgba(214,177,105,.2);border-top-color:#d6b169;border-radius:50%;animation:studioSpin .8s linear infinite}
+.studio-loader-card h3{margin:0 0 8px;font-size:19px;font-weight:800}
+.studio-loader-card p{margin:0;color:#b7bbc2;font-size:13px;line-height:1.65}
+.studio-loader-track{height:5px;margin-top:22px;overflow:hidden;border-radius:99px;background:#34373d}
+.studio-loader-track span{display:block;width:38%;height:100%;border-radius:99px;background:linear-gradient(90deg,#b88a3d,#f1d59b);animation:studioProgress 1.5s ease-in-out infinite}
+@keyframes studioSpin{to{transform:rotate(360deg)}}
+@keyframes studioProgress{0%{transform:translateX(-110%)}100%{transform:translateX(290%)}}
+
+
+.image-loading{position:absolute;inset:0;z-index:3;display:none;place-items:center;align-content:center;gap:12px;background:rgba(248,247,244,.94);backdrop-filter:blur(5px);text-align:center;padding:24px}
+.image-loading.show{display:grid}
+.image-loading .spinner{width:38px;height:38px;border:3px solid #e5dcc9;border-top-color:var(--gold2);border-radius:50%;animation:studioSpin .8s linear infinite}
+.image-loading strong{font:800 13px Manrope;color:#242424}
+.image-loading small{font-size:11px;color:#777}
+
+
+/* PREMIUM STUDIO PRESENTATION */
+:root{
+ --gold:#c9a45e;--gold2:#98712f;--ink:#17191d;--muted:#777b83;
+ --line:#e9e5dc;--bg:#f3f4f6;--surface:#fff;--soft:#faf8f3;
+}
+html{scroll-behavior:smooth}
+body{
+ padding-bottom:30px;
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(201,164,94,.10),transparent 34rem),
+  linear-gradient(180deg,#fbfaf7 0,#f3f4f6 36rem);
+ color:#202126;
+}
+.nav{
+ height:74px;background:rgba(255,255,255,.91);
+ border-bottom:1px solid rgba(225,220,210,.8);
+ box-shadow:0 8px 30px rgba(23,25,29,.045);
+ backdrop-filter:blur(18px);
+}
+.navin{width:min(1320px,92%)}
+.brand{gap:12px;font-size:16px;letter-spacing:-.45px}
+.brand img{width:44px;height:44px;padding:4px;border-radius:12px;background:#faf8f3}
+.navlinks{gap:8px}
+.btn{
+ min-height:42px;padding:11px 16px;border-radius:10px;
+ font-size:11px;letter-spacing:.05px;
+ transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 9px 22px rgba(25,27,31,.11)}
+.btn:active:not(:disabled){transform:translateY(0)}
+.dark{background:#202126;color:#fff}
+.gold{background:linear-gradient(135deg,#d9bd82,#bd944c);color:#201d17}
+.light{background:#fff;border-color:#e7e3da;color:#35363a}
+.wrap{width:min(1320px,92%)}
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ margin:26px 0 24px;padding:43px 44px 40px;
+ border:1px solid #e9e2d4;border-radius:22px;
+ background:linear-gradient(112deg,#fff 0%,#fffdf8 58%,#f3eee3 100%);
+ box-shadow:0 18px 48px rgba(31,29,24,.055);
+}
+.hero:after{
+ content:"";position:absolute;z-index:-1;right:-65px;top:-145px;
+ width:420px;height:420px;border:1px solid rgba(166,129,63,.18);
+ border-radius:50%;box-shadow:0 0 0 35px rgba(166,129,63,.035),0 0 0 75px rgba(166,129,63,.025);
+}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:10px;letter-spacing:2.2px}
+.hero h1{max-width:720px;margin:15px 0 12px;font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-2.4px}
+.hero h1 span{color:#a47a34}
+.hero p{max-width:650px;font-size:13px;line-height:1.85;color:#73716c}
+.coordination-card{
+ margin:0 0 25px;padding:17px 20px;gap:20px;
+ border-color:#e9e4d9;border-radius:16px;background:rgba(255,255,255,.84);
+ box-shadow:0 9px 28px rgba(30,30,30,.035);
+}
+.coordination-icon{width:42px;height:42px;flex-basis:42px;border-radius:13px;background:#f5efdf}
+.coordination-copy strong{font-size:12px;letter-spacing:-.1px}
+.coordination-copy p{font-size:10.5px}
+.coordination-point{border-color:#eeeae2;border-radius:9px;padding:9px 11px;font-size:9.5px}
+.coordination-note{font-size:9px;color:#89847a}
+.stats{gap:12px;margin:0 0 37px}
+.stat{
+ padding:17px 18px;border:1px solid #eae7e0;border-radius:14px;
+ box-shadow:0 8px 24px rgba(30,32,36,.035);
+ transition:transform .2s ease,box-shadow .2s ease;
+}
+.stat:hover{transform:translateY(-2px);box-shadow:0 13px 28px rgba(30,32,36,.07)}
+.stat small{font-size:9px;letter-spacing:1.1px;color:#88847d}
+.stat strong{font-size:13px;color:#24252a}
+.heading{margin:37px 0 16px;align-items:center}
+.heading h2{font-size:20px;letter-spacing:-.6px}
+.heading p{font-size:11px;color:#85858a}
+.tag{padding:8px 11px;border-radius:7px;background:#f2ead9;color:#86652e;font-size:8px;letter-spacing:1.1px}
+.workspace{grid-template-columns:minmax(0,1fr) 340px;gap:20px}
+.card{border:1px solid #e9e7e1;border-radius:17px;box-shadow:0 12px 34px rgba(26,28,32,.045)}
+.viewer{overflow:hidden}
+.vtop{padding:19px 22px;background:linear-gradient(90deg,#fff,#fdfcf9)}
+.vtop strong{font:800 13px Manrope;letter-spacing:-.2px}
+.pill{border-radius:20px;padding:7px 10px;font-size:8px;letter-spacing:.8px}
+.preview{
+ min-height:475px;padding:24px;
+ background:
+  linear-gradient(rgba(160,151,132,.055) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(160,151,132,.055) 1px,transparent 1px),
+  radial-gradient(ellipse at center,#fbfaf7,#e9e6df);
+ background-size:26px 26px,26px 26px,auto;
+}
+.preview img{max-height:680px;border-radius:8px;box-shadow:0 10px 35px rgba(25,25,25,.09)}
+.empty{padding:30px 24px;border:1px solid rgba(255,255,255,.75);border-radius:18px;background:rgba(255,255,255,.74);box-shadow:0 12px 35px rgba(35,33,27,.06)}
+.empty i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 17px;border-radius:18px;background:#f3ead7;font-size:23px;color:#98712f}
+.empty h3{font-size:17px;letter-spacing:-.4px}
+.empty p{font-size:11px}
+.floorbar{background:#fff;padding:15px}
+.arrow{width:40px;height:40px;border-color:#e8e5de}
+.floorlabel{font-size:13px}
+.floor-spec{margin:0 18px 17px;padding:16px;border:1px solid #ece8df;border-radius:13px;background:#fff}
+.floor-spec-head strong{font-size:11px}
+.floor-spec-head span{border-radius:20px}
+.floor-spec-item{border-radius:10px;background:#faf9f6}
+.floor-room-row{font-size:10px}
+.dots{padding:0 16px 17px}
+.dot{height:6px;transition:width .2s ease,background .2s ease}
+.dot.active{width:34px;background:#b88d45}
+.actions{padding:0 18px 20px}
+.actions .btn{font-size:10px}
+.details{padding:22px;top:92px}
+.details h3{font-size:16px;letter-spacing:-.3px}
+.details>p{font-size:10.5px}
+.rowdata{padding:12px 0;font-size:10.5px}
+.rooms{border:1px solid #eeeae2;border-radius:10px;background:#faf9f6}
+.wide{min-height:48px;margin-top:18px;font-size:10px;letter-spacing:.1px}
+.generation-note{font-size:9px;background:#faf8f2;border-color:#eee7d8}
+.status{font-size:10px;min-height:20px}
+.panel,.gallery{padding:23px;margin:34px 0;border-radius:17px}
+.panel h2,.gallery h2{font-size:18px;letter-spacing:-.5px}
+.panel p{font-size:11px}
+.panel textarea{min-height:110px;border-radius:10px;background:#fcfbf8;font-size:11px}
+.panel textarea:focus{border-color:#c6a365;box-shadow:0 0 0 3px rgba(198,163,101,.13);outline:0}
+.extpreview{
+ min-height:360px;padding:25px;
+ background:
+  linear-gradient(rgba(160,151,132,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(160,151,132,.045) 1px,transparent 1px),
+  radial-gradient(ellipse,#faf8f2,#e6e2d9);
+ background-size:28px 28px,28px 28px,auto;
+}
+.extpreview img{max-height:650px;border-radius:9px;box-shadow:0 12px 38px rgba(25,25,25,.09)}
+.extinfo{padding:20px 22px}
+.extinfo h3{font-size:14px}
+.extinfo p{font-size:10px}
+.gallerygrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.gitem{border-color:#ebe8e1;border-radius:12px;box-shadow:0 5px 18px rgba(25,25,25,.035)}
+.gitem img{height:155px;background:#f3f1eb}
+.gitem div{padding:11px;font-size:10px}
+.gitem button{font-size:9px}
+footer{margin-top:45px;padding:25px;background:#fff;color:#888;border-top:1px solid #e9e6df}
+.studio-loader-card{border-radius:22px}
+.image-loading{background:rgba(250,249,246,.95)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid rgba(185,143,69,.45);outline-offset:3px}
+@media(max-width:900px){
+ .hero{padding:34px 30px}
+ .workspace{grid-template-columns:1fr}
+ .details{position:static;order:-1}
+ .preview{min-height:390px}
+}
+@media(max-width:600px){
+ body{padding-top:67px}
+ .nav{height:67px}
+ .navin{width:92%}
+ .brand{font-size:13px;gap:8px}
+ .brand img{width:36px;height:36px}
+ .hero{margin:17px 0 18px;padding:29px 22px;border-radius:17px}
+ .hero:after{right:-230px;top:-180px}
+ .hero h1{font-size:36px;letter-spacing:-1.6px}
+ .hero p{font-size:11px}
+ .stats{gap:8px;margin-bottom:28px}
+ .stat{padding:13px}
+ .stat strong{font-size:12px}
+ .coordination-card{padding:14px}
+ .coordination-points{grid-template-columns:1fr 1fr}
+ .heading{align-items:flex-start;flex-direction:column;margin:29px 0 13px}
+ .workspace{gap:13px}
+ .preview{min-height:280px;padding:12px}
+ .empty{padding:22px 16px}
+ .floor-spec{margin:0 10px 13px;padding:12px}
+ .actions{padding:0 11px 14px}
+ .actions .btn{flex-basis:100%}
+ .details{padding:17px}
+ .panel,.gallery{padding:17px;margin:25px 0}
+ .extpreview{min-height:240px;padding:12px}
+ .extinfo{padding:16px;align-items:flex-start;flex-direction:column}
+ .gallerygrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .gitem img{height:115px}
+}
+@media(max-width:380px){
+ .navlinks .btn{padding:8px 9px;font-size:9px}
+ .brand span{font-size:12px}
+ .coordination-points{grid-template-columns:1fr}
+ .gallerygrid{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+<body>
+<div class="studio-loader" id="studioLoader" role="status" aria-live="polite" aria-hidden="true">
+  <div class="studio-loader-card">
+    <div class="studio-loader-spinner"></div>
+    <h3 id="studioLoaderTitle">Preparing your home design</h3>
+    <p id="studioLoaderText">Coordinating the floor layouts and exterior. This can take a little while.</p>
+    <div class="studio-loader-track"><span></span></div>
+  </div>
+</div>
+<header class="nav"><div class="navin"><a class="brand" href="index.html"><img src="logo.jpg" alt="Mushtar Contracting"><span>Mushtar Contracting</span></a><div class="navlinks"><a class="btn light" href="index.html"><i class="fa-solid fa-house"></i> Home</a><a class="btn dark" href="estimate.html"><i class="fa-solid fa-arrow-left"></i> Back</a></div></div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles"></i> AI POWERED HOME DESIGN STUDIO</div><h1>Design Beyond <span>Imagination.</span></h1><p>Explore your home concept, review every floor, refine individual layouts and create a matching front elevation. Keep your favourite concepts together in your design gallery.</p></section>
+<section class="coordination-card" aria-label="Architectural continuity system">
+ <div class="coordination-copy">
+  <div class="coordination-icon"><i class="fa-solid fa-layer-group"></i></div>
+  <div><strong>One Building. Every Floor Connected.</strong><p>A connected design brief helps keep the floor layouts and exterior visually consistent throughout your home concept.</p></div>
+ </div>
+ <div class="coordination-points">
+  <div class="coordination-point"><i class="fa-solid fa-stairs"></i> Fixed staircase position</div>
+  <div class="coordination-point"><i class="fa-solid fa-border-all"></i> Shared building footprint</div>
+  <div class="coordination-point"><i class="fa-solid fa-ruler-combined"></i> Aligned structural grid</div>
+  <div class="coordination-point"><i class="fa-solid fa-building"></i> Coordinated front elevation</div>
+ </div>
+ <div class="coordination-note">Concept visuals are for inspiration. Final plans should be reviewed by a qualified architect or engineer.</div>
+</section>
+<section class="stats">
+<div class="stat"><small>Plot Size</small><strong id="plotValue">--</strong></div><div class="stat"><small>Total Floors</small><strong id="floorValue">--</strong></div><div class="stat"><small>Construction</small><strong id="typeValue">--</strong></div><div class="stat"><small>Finishing</small><strong id="finishValue">--</strong></div><div class="stat"><small>Covered Area</small><strong id="areaValue">--</strong></div>
+</section>
+<div class="heading"><div><h2>Home Design Workspace</h2><p>Explore each level of your home and refine floors individually.</p></div><span class="tag">INTERIOR / FLOOR PLANS</span></div>
+<section class="workspace">
+<div class="card viewer">
+<div class="vtop"><strong id="viewTitle">Ground Floor Design</strong><span class="pill" id="designStatus">NOT GENERATED</span></div>
+<div class="preview"><div class="empty" id="emptyState"><i class="fa-solid fa-house-chimney"></i><h3>Your Home Starts Here</h3><p>Generate all levels as one coordinated house, with a shared footprint and staircase core.</p></div><img id="floorImage" alt="AI-generated coordinated architectural floor plan"><div class="image-loading" id="floorImageLoading" role="status" aria-live="polite"><span class="spinner"></span><strong id="floorLoadingTitle">Generating floor plan…</strong><small id="floorLoadingText">Creating this level of your coordinated home.</small></div></div>
+<div class="floorbar"><button class="arrow" id="previousFloor" aria-label="Previous floor"><i class="fa-solid fa-chevron-left"></i></button><div class="floorlabel"><span id="floorName">Ground Floor</span><small id="floorCounter">Floor 1 of 1</small></div><button class="arrow" id="nextFloor" aria-label="Next floor"><i class="fa-solid fa-chevron-right"></i></button></div>
+<section class="floor-spec" id="floorSpec" aria-live="polite">
+<div class="floor-spec-head"><strong id="floorSpecTitle">Ground Floor · Selected Layout</strong><span id="floorSpecArea">Area not set</span></div>
+<div class="floor-spec-grid" id="floorSpecGrid"></div>
+<div class="floor-room-list" id="floorRoomList"></div>
+</section>
+<div class="dots" id="floorDots"></div>
+<div class="actions"><button class="btn gold" id="regenerateFloor"><i class="fa-solid fa-rotate"></i> Regenerate This Floor</button><button class="btn light" id="approveFloor"><i class="fa-solid fa-check"></i> Approve Floor</button><button class="btn light" id="saveAll"><i class="fa-solid fa-floppy-disk"></i> Save All Images to Gallery</button></div>
+</div>
+<aside class="card details"><h3>Your Project</h3><p>Details transferred from your estimate.</p><div class="rowdata"><span>Plot Size</span><strong id="sidePlot">--</strong></div><div class="rowdata"><span>Total Floors</span><strong id="sideFloors">--</strong></div><div class="rowdata"><span>Rooms Selected</span><strong id="sideRooms">--</strong></div><div class="rowdata"><span>Covered Area</span><strong id="sideArea">--</strong></div><div class="rooms"><b>Floor-wise Space Schedule</b><div id="roomDetails">Your selected spaces will appear here.</div></div><button class="btn gold wide" id="generateHome"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Complete Home + Exterior</button><div class="generation-note"><b>Design continuity</b><br>Floor layouts and exterior are generated from the same project brief.</div><div class="status" id="mainStatus">Your project is ready.</div><div class="status" id="limitStatus"></div></aside>
+</section>
+<section class="card panel"><h2><i class="fa-solid fa-pen-ruler" style="color:var(--gold2)"></i> Redesign Current Floor</h2><p>Describe the changes you want. Only the currently selected floor will be replaced; other floors and the exterior stay unchanged.</p><textarea id="redesignPrompt" placeholder="Example: Make the living room more spacious, improve natural lighting and use a modern minimalist style."></textarea><div class="panelbottom"><small>Redesign applies to the selected floor only.</small><button class="btn gold" id="redesignButton">Redesign This Floor</button></div><div class="status" id="redesignStatus"></div></section>
+<div class="heading"><div><h2>Exterior Architecture</h2><p>Generate or regenerate the front elevation independently.</p></div><span class="tag">EXTERIOR DESIGN</span></div>
+<section class="card exterior"><div class="extpreview"><div class="empty" id="exteriorEmpty"><i class="fa-solid fa-building"></i><h3>Your Exterior Design</h3><p>Create a front elevation that complements your selected home design.</p></div><img id="exteriorImage" alt="AI-generated coordinated home front elevation"><div class="image-loading" id="exteriorImageLoading" role="status" aria-live="polite"><span class="spinner"></span><strong>Generating exterior…</strong><small>Creating the matching front elevation.</small></div></div><div class="extinfo"><div><h3>Complete Front Elevation</h3><p>Refresh the exterior without changing your saved floor plans.</p></div><button class="btn light" id="regenerateExterior"><i class="fa-solid fa-rotate"></i> Regenerate Exterior</button></div><div class="status" id="exteriorStatus" style="padding:0 20px 14px"></div></section>
+<section class="card gallery"><div class="galleryhead"><div><h2><i class="fa-solid fa-images" style="color:var(--gold2)"></i> Saved Design Gallery</h2><div class="status">Saved images remain in this browser on this device.</div></div><button class="btn light" id="refreshGallery">Refresh Gallery</button></div><div class="gallerygrid" id="galleryGrid"></div></section>
+</main>
+<footer>© 2026 Mushtar Contracting. All Rights Reserved.</footer>
+<script>
+"use strict";
+const API_BASE="https://mushtar-ai-studio.mushtarcontracting.workers.dev".replace(/\/+$/,'');
+const params=new URLSearchParams(location.search);
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toLocaleString("en-US");
+const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const floorNames=["Ground Floor","First Floor","Second Floor","Third Floor","Fourth Floor"];
+const floorName=n=>floorNames[n-1]||`Floor ${n}`;
+let project=null;
+try{project=JSON.parse(sessionStorage.getItem("mushtarHomeDesignProject")||"null");}catch(e){console.warn("Session storage unavailable",e);}
+if(!project){
+ try{project=JSON.parse(localStorage.getItem("mushtarHomeDesignProject")||"null");}catch(e){console.warn("Local storage unavailable",e);}
+}
+if(!project && window.name.startsWith("MUSHTAR_PROJECT_V4:")){
+ try{project=JSON.parse(window.name.slice("MUSHTAR_PROJECT_V4:".length));}catch(e){console.error("Same-tab project transfer could not be read",e);}
+}
+if(!project){
+ project={plotSizeSqYards:Number(params.get("plot"))||0,floors:Number(params.get("floors"))||1,constructionType:params.get("type")||"",finishing:params.get("finish")||"",coveredAreaSqFt:Number(params.get("area"))||0,rooms:[],floorPlans:[]};
+}
+const totalFloors=Math.max(1,Math.min(5,Math.floor(Number(project.floors)||1)));
+project.floors=totalFloors;
+const sourcePlans=Array.isArray(project.floorPlans)?project.floorPlans:[];
+const rawRooms=Array.isArray(project.rooms)?project.rooms:[];
+const floorPlans=Array.from({length:totalFloors},(_,i)=>{
+ const n=i+1;
+ const found=sourcePlans.find(p=>Number(p.floorNumber)===n)||sourcePlans[i]||{};
+ const legacy=rawRooms.filter(r=>!r.floorNumber||Number(r.floorNumber)===n);
+ const list=Array.isArray(found.rooms)?found.rooms:legacy;
+ const rooms=list.map(r=>({
+  type:String(r.type||r.name||"Room").slice(0,80),
+  name:String(r.name||r.type||"Room").slice(0,80),
+  quantity:Math.max(0,Math.min(20,Math.floor(Number(r.quantity)||0))),
+  approximateAreaEach:Math.max(0,Number(r.approximateAreaEach)||0)
+ })).filter(r=>r.quantity>0);
+ return {
+  floorNumber:n,floorName:String(found.floorName||floorName(n)),
+  availableCoveredAreaSqFt:Math.max(0,Number(found.availableCoveredAreaSqFt)||0),
+  selectedCoveredAreaSqFt:Math.max(0,Number(found.selectedCoveredAreaSqFt)||0),
+  roomAreaSqFt:Math.max(0,Number(found.roomAreaSqFt)||0),
+  customCoveredAreaSqFt:Math.max(0,Number(found.customCoveredAreaSqFt)||0),rooms
+ };
+});
+project.floorPlans=floorPlans;
+project.rooms=floorPlans.flatMap(p=>p.rooms.map(r=>({...r,floorNumber:p.floorNumber,floorName:p.floorName})));
+const roomCount=floorPlans.reduce((sum,p)=>sum+p.rooms.reduce((n,r)=>n+r.quantity,0),0);
+const coveredArea=floorPlans.reduce((sum,p)=>sum+(p.selectedCoveredAreaSqFt||0),0);
+if(coveredArea>0)project.coveredAreaSqFt=coveredArea;
+const roomLabel=r=>r.name||r.type||"Room";
+set("plotValue",fmt(project.plotSizeSqYards)+" Sq. Yards");
+set("floorValue",totalFloors+" Floors");
+set("typeValue",project.constructionType||"--");
+set("finishValue",project.finishing||"--");
+set("areaValue",fmt(project.coveredAreaSqFt)+" Sq. Ft.");
+set("sidePlot",fmt(project.plotSizeSqYards)+" Sq. Yards");
+set("sideFloors",totalFloors+" Floors");
+set("sideRooms",roomCount+" Spaces");
+set("sideArea",fmt(project.coveredAreaSqFt)+" Sq. Ft.");
+
+function renderProjectSchedule(){
+ const host=$("roomDetails");if(!host)return;
+ host.innerHTML=`<div class="project-floor-list">${floorPlans.map(p=>{
+  const rooms=p.rooms.length?p.rooms.map(r=>`${escapeHTML(roomLabel(r))} × ${r.quantity}`).join(" · "):"No rooms selected";
+  const area=p.selectedCoveredAreaSqFt||p.customCoveredAreaSqFt;
+  return `<div class="project-floor"><div class="project-floor-head"><span>${escapeHTML(p.floorName)}</span><span>${area?fmt(area)+" sq ft":"Area not set"}</span></div><small>${rooms}</small></div>`;
+ }).join("")}</div>`;
+}
+renderProjectSchedule();
+let currentFloor=1;
+const designs=Object.create(null);
+const approved=new Set();
+let exteriorDesign=null;
+let busy=false;
+let lastAIError="";
+function setLoader(show,title="Preparing your home design",message="Coordinating the floor layouts and exterior. This can take a little while."){
+ const overlay=$("studioLoader");if(!overlay)return;
+ set("studioLoaderTitle",title);set("studioLoaderText",message);
+ overlay.classList.toggle("show",!!show);overlay.setAttribute("aria-hidden",show?"false":"true");
+}
+function updateFloor(){
+ const plan=floorPlans[currentFloor-1];const name=plan?.floorName||floorName(currentFloor);
+ set("floorName",name);set("floorCounter",`Floor ${currentFloor} of ${totalFloors}`);set("viewTitle",name+" Design");
+ $("previousFloor").disabled=currentFloor===1;$("nextFloor").disabled=currentFloor===totalFloors;
+ const status=$("designStatus");
+ if(designs[currentFloor]){$("floorImage").src=designs[currentFloor];$("floorImage").style.display="block";$("emptyState").style.display="none";status.textContent=approved.has(currentFloor)?"APPROVED":"GENERATED";status.classList.add("ok");}
+ else{$("floorImage").style.display="none";$("emptyState").style.display="block";status.textContent="NOT GENERATED";status.classList.remove("ok");}
+ const area=plan?.selectedCoveredAreaSqFt||plan?.customCoveredAreaSqFt||0;
+ set("floorSpecTitle",name+" · Selected Layout");set("floorSpecArea",area?fmt(area)+" sq ft covered":"Covered area not specified");
+ const roomTotal=plan?.rooms.reduce((sum,r)=>sum+r.quantity,0)||0;
+ const grid=$("floorSpecGrid");if(grid)grid.innerHTML=[["Rooms",roomTotal,"Total spaces"],["Room Types",plan?.rooms.length||0,"Selected categories"],["Area Allowance",plan?.availableCoveredAreaSqFt?fmt(plan.availableCoveredAreaSqFt)+" sq ft":"—","Per-floor allowance"]].map(([label,value,sub])=>`<div class="floor-spec-item"><b>${escapeHTML(value)}</b><small>${escapeHTML(label)} · ${escapeHTML(sub)}</small></div>`).join("");
+ const list=$("floorRoomList");if(list)list.innerHTML=plan?.rooms.length?plan.rooms.map(r=>`<div class="floor-room-row"><span>${escapeHTML(roomLabel(r))}</span><b>× ${r.quantity}</b></div>`).join(""):`<div class="floor-spec-empty">No individual rooms were selected for this floor. You can still generate a circulation-focused concept or return to Estimate to add rooms.</div>`;
+ [...$("floorDots").children].forEach((dot,i)=>dot.classList.toggle("active",i+1===currentFloor));
+}
+function buildDots(){const host=$("floorDots");host.innerHTML="";for(let n=1;n<=totalFloors;n++){const b=document.createElement("button");b.type="button";b.className="dot";b.title=floorName(n);b.setAttribute("aria-label","Show "+floorName(n));b.onclick=()=>{currentFloor=n;updateFloor();};host.appendChild(b);}}
+async function requestAI(path,payload,statusEl){
+ if(statusEl)statusEl.textContent="Connecting to the AI design service…";
+ lastAIError="";
+ const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),240000);
+ try{
+  const response=await fetch(API_BASE+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:controller.signal,cache:"no-store"});
+  let data;try{data=await response.json();}catch(e){throw new Error("The design service returned an unreadable response.");}
+  if(!response.ok)throw new Error(data.error||`Design request failed (${response.status}).`);
+  return data;
+ }catch(e){const message=e.name==="AbortError"?"The request took too long. Please try again.":(e.message||"Could not connect to the design service.");console.error("AI request failed:",e);lastAIError=message;if(statusEl)statusEl.textContent=message;return null;}
+ finally{clearTimeout(timeout);}
+}
+function setBusy(button,on,label){if(!button)return;button.disabled=on;if(on){button.dataset.original=button.innerHTML;const active=label==="Generate Complete Home + Exterior"?"Generating…":label==="Regenerate This Floor"?"Regenerating…":label==="Redesign This Floor"?"Redesigning…":label==="Regenerate Exterior"?"Regenerating…":"Working…";button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> '+active;}else{button.innerHTML=button.dataset.original||label;}}
+function updateLimit(data){if(data&&Number.isFinite(Number(data.remaining)))set("limitStatus",`${data.remaining} image generation(s) remaining today for this visitor.`);}
+function showImageLoading(kind,show,title){
+ const host=$(kind==="floor"?"floorImageLoading":"exteriorImageLoading");
+ if(!host)return;
+ host.classList.toggle("show",!!show);
+ if(kind==="floor"&&title)set("floorLoadingTitle",title);
+}
+function showExterior(src){if(!src)return;exteriorDesign=src;const img=$("exteriorImage");img.onload=()=>set("exteriorStatus","Exterior image loaded.");img.onerror=()=>set("exteriorStatus","The image was generated but could not be displayed. Please regenerate it.");img.src=src;img.style.display="block";$("exteriorEmpty").style.display="none";}
+
+function applyFloor(n,src){if(!src)return;designs[Number(n)]=src;approved.delete(Number(n));const img=$("floorImage");img.onerror=()=>set("mainStatus","The floor image was generated but could not be displayed. Please regenerate this floor.");}
+function applyGenerationResult(result){
+ const floors=result?.floors||{};Object.entries(floors).forEach(([n,value])=>applyFloor(Number(n),typeof value==="string"?value:value?.imageUrl||value?.dataURI));
+ if(result?.exterior)showExterior(typeof result.exterior==="string"?result.exterior:result.exterior?.imageUrl||result.exterior?.dataURI);
+ const keys=Object.keys(floors);if(keys.length)currentFloor=Number(keys[0]);updateFloor();
+ const message=result?.message||"Generation request completed.";
+ set("mainStatus",result?.errors?.length?message+" "+result.errors.join(" | "):message);updateLimit(result);
+}
+function selectedFloorPayload(){return floorPlans[currentFloor-1];}
+
+buildDots();updateFloor();
+$("previousFloor").onclick=()=>{if(currentFloor>1){currentFloor--;updateFloor();}};
+$("nextFloor").onclick=()=>{if(currentFloor<totalFloors){currentFloor++;updateFloor();}};
+
+$("generateHome").onclick=async()=>{
+ if(busy)return;
+ if(!Number(project.plotSizeSqYards)||roomCount<=0){set("mainStatus","Project details are incomplete. Return to Estimate and add at least one room or space.");return;}
+ busy=true;
+ const b=$("generateHome");
+ setBusy(b,true,"Generate Complete Home + Exterior");
+ 
+ let errors=[];
+ try{
+  for(let n=1;n<=totalFloors;n++){
+   currentFloor=n;updateFloor();
+   showImageLoading("floor",true,`Generating ${floorName(n)}…`);
+   set("mainStatus",`Generating ${floorName(n)} (${n} of ${totalFloors})…`);
+   try{
+    const result=await requestAI("/api/design/regenerate-floor",{project,floorNumber:n},$("mainStatus"));
+    if(!result)throw new Error(lastAIError||`${floorName(n)} could not be generated. Check the service and try again.`);
+    if(!result.imageUrl)throw new Error(result.error||`${floorName(n)} returned no image.`);
+    applyFloor(n,result.imageUrl);updateFloor();updateLimit(result);
+    set("mainStatus",`${floorName(n)} generated successfully (${n} of ${totalFloors}).`);
+   }catch(e){errors.push(e.message||String(e));}
+   finally{showImageLoading("floor",false);}
+  }
+  if(errors.length===0){
+   showImageLoading("exterior",true);
+   set("mainStatus","All floor plans are ready. Generating the matching front elevation…");
+   const ext=await requestAI("/api/design/regenerate-exterior",{project},$("mainStatus"));
+   if(ext&&ext.exterior){showExterior(ext.exterior);updateLimit(ext);set("exteriorStatus",ext.message||"Matching exterior generated.");}
+   else errors.push("Exterior could not be generated. You can retry it using Regenerate Exterior.");
+   showImageLoading("exterior",false);
+  }
+  const done=Object.keys(designs).length;
+  if(errors.length){
+   set("mainStatus",`${done} of ${totalFloors} floor plan(s) generated. ${errors.join(" | ")}`);
+  }else{
+   set("mainStatus",`Complete home concept generated: ${totalFloors} coordinated floor plan(s) and matching exterior.`);
+  }
+ }finally{
+  showImageLoading("floor",false);showImageLoading("exterior",false);
+  setBusy(b,false,"Generate Complete Home + Exterior");busy=false;
+ }
+};
+$("regenerateFloor").onclick=async()=>{
+ if(busy)return;busy=true;const b=$("regenerateFloor");setBusy(b,true,"Regenerate This Floor");showImageLoading("floor",true,`Regenerating ${floorName(currentFloor)}…`);
+ try{const result=await requestAI("/api/design/regenerate-floor",{project,floorNumber:currentFloor},$("mainStatus"));if(result&&result.imageUrl){applyFloor(result.floorNumber||currentFloor,result.imageUrl);updateFloor();set("mainStatus",result.message||"Floor regenerated.");updateLimit(result);}else if(result)set("mainStatus",result.error||"No image was returned.");}
+ finally{showImageLoading("floor",false);setBusy(b,false,"Regenerate This Floor");busy=false;}
+};
+$("approveFloor").onclick=()=>{if(!designs[currentFloor]){set("mainStatus","Generate this floor before approving it.");return;}approved.add(currentFloor);updateFloor();set("mainStatus",floorName(currentFloor)+" approved.");};
+$("redesignButton").onclick=async()=>{
+ if(busy)return;const instruction=$("redesignPrompt").value.trim();if(!instruction){set("redesignStatus","Please describe the changes first.");return;}
+ busy=true;const b=$("redesignButton");setBusy(b,true,"Redesign This Floor");showImageLoading("floor",true,`Redesigning ${floorName(currentFloor)}…`);
+ try{const result=await requestAI("/api/design/redesign",{project,instruction,currentFloor,floorName:floorName(currentFloor),floorPlan:selectedFloorPayload(),designIntent:"change only this floor; preserve shared footprint, staircase core, structural grid and wet-core alignment"},$("redesignStatus"));if(result){applyFloor(result.floorNumber||currentFloor,result.imageUrl);updateFloor();set("redesignStatus",result.message||"Selected floor redesigned.");updateLimit(result);}}
+ finally{showImageLoading("floor",false);setBusy(b,false,"Redesign This Floor");busy=false;}
+};
+$("regenerateExterior").onclick=async()=>{
+ if(busy)return;busy=true;const b=$("regenerateExterior");setBusy(b,true,"Regenerate Exterior");showImageLoading("exterior",true);
+ try{const result=await requestAI("/api/design/regenerate-exterior",{project,designIntent:"match the same floor count, footprint, structural bays and vertical stair core used in all floor plans"},$("exteriorStatus"));if(result){showExterior(result.exterior);set("exteriorStatus",result.message||"Exterior regenerated. Interior images were not changed.");updateLimit(result);}}
+ finally{showImageLoading("exterior",false);setBusy(b,false,"Regenerate Exterior");busy=false;}
+};
+
+// Browser-local gallery with individual downloads.
+const DB_NAME="mushtar-design-gallery-v2",STORE="images";
+function openGalleryDB(){return new Promise((resolve,reject)=>{if(!window.indexedDB){reject(new Error("IndexedDB unavailable"));return;}const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE,{keyPath:"id"});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function saveGalleryItem(name,data){const db=await openGalleryDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put({id:name+"-"+Date.now(),name,data,created:Date.now()});tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();reject(tx.error);};});}
+async function readGallery(){const db=await openGalleryDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readonly"),req=tx.objectStore(STORE).getAll();req.onsuccess=()=>{db.close();resolve(req.result||[]);};req.onerror=()=>{db.close();reject(req.error);};});}
+function downloadImage(data,name){const a=document.createElement("a");a.href=data;a.download=name.replace(/[^a-z0-9_-]/gi,"-")+".jpg";document.body.appendChild(a);a.click();a.remove();}
+async function refreshGallery(){const grid=$("galleryGrid");if(!grid)return;grid.innerHTML="";try{const items=await readGallery();if(!items.length){grid.textContent="No saved designs yet. Generate images, then choose Save All Images to Gallery.";return;}items.sort((a,b)=>b.created-a.created).forEach(item=>{const card=document.createElement("article");card.className="gitem";const img=document.createElement("img");img.src=item.data;img.alt=item.name;const label=document.createElement("div");label.textContent=item.name;const dl=document.createElement("button");dl.type="button";dl.className="btn light";dl.textContent="Download";dl.onclick=()=>downloadImage(item.data,item.name);card.append(img,label,dl);grid.appendChild(card);});}catch(e){grid.textContent="Gallery storage is unavailable in this browser. Use your browser's image download option or try another browser.";}}
+$("saveAll").onclick=async()=>{const items=[];for(let n=1;n<=totalFloors;n++)if(designs[n])items.push({name:floorName(n),data:designs[n]});if(exteriorDesign)items.push({name:"Exterior Front Elevation",data:exteriorDesign});if(!items.length){set("mainStatus","There are no generated images to save yet.");return;}const b=$("saveAll");b.disabled=true;try{for(const item of items)await saveGalleryItem(item.name,item.data);set("mainStatus",`${items.length} image(s) saved to this browser's gallery.`);await refreshGallery();}catch(e){console.error(e);set("mainStatus","Browser gallery storage is unavailable or full. Download the generated images individually instead.");}finally{b.disabled=false;}};
+$("refreshGallery").onclick=refreshGallery;
+refreshGallery();
+if(!Number(project.plotSizeSqYards)){set("mainStatus","Project details missing. Return to Estimate and open the Studio again.");}
+</script>
+</body>
+</html>

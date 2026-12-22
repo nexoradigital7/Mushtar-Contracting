@@ -49,6 +49,7 @@ html {
 body {
     margin: 0;
     padding-top: var(--nav-height);
+    padding-bottom: 112px;
     padding-bottom: 95px;
     font-family: 'DM Sans', sans-serif;
     color: var(--text);
@@ -759,6 +760,8 @@ a {
     line-height: 1.8;
 }
 
+.dock-highlight { outline: 3px solid rgba(196,154,69,.45); outline-offset: 5px; transition: outline .2s ease; }
+
 /* =====================================
    FIXED BOTTOM AREA TRACKER
 ===================================== */
@@ -768,7 +771,8 @@ a {
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 1020;
+    z-index: 1010;
+    pointer-events: none;
     padding: 12px 20px;
     border-top: 1px solid #e9e3d8;
     background: rgba(255,255,255,.97);
@@ -779,6 +783,7 @@ a {
 .area-dock-inner {
     max-width: 1320px;
     margin: auto;
+    pointer-events: auto;
     display: flex;
     align-items: center;
     gap: 20px;
@@ -836,6 +841,27 @@ a {
     font-size: 17px;
     font-weight: 800;
     text-align: right;
+}
+
+.dock-jump {
+    flex: 0 0 auto;
+    border: 1px solid #e7dfd0;
+    border-radius: 8px;
+    padding: 9px 13px;
+    background: #171717;
+    color: #f3d89d;
+    font: 800 10px/1.2 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: .2s ease;
+}
+.dock-jump:hover, .dock-jump:focus-visible {
+    background: var(--gold-dark);
+    color: #fff;
+    outline: none;
+}
+@media(max-width:600px) {
+    body { padding-bottom: 145px; }
+    .dock-jump { padding: 8px 10px; font-size: 9px; }
 }
 
 @media(max-width:600px) {
@@ -1186,6 +1212,100 @@ select:focus-visible {
         break-inside: avoid;
     }
 }
+
+
+/* DESIGN YOUR HOME FEATURE */
+.design-home-btn {
+    width: 100%; border: 0; border-radius: 12px; padding: 14px 18px;
+    background: linear-gradient(135deg, #d8b56c, #b88a3d); color: #171717;
+    font-weight: 800; letter-spacing: .2px; display: flex; align-items: center;
+    justify-content: center; gap: 10px; transition: transform .2s ease, box-shadow .2s ease;
+}
+.design-home-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 9px 22px rgba(196,154,69,.25); }
+.design-home-btn:disabled { opacity: .48; cursor: not-allowed; filter: grayscale(.25); }
+.design-home-btn { position:relative; isolation:isolate; transition:transform .22s ease,box-shadow .22s ease,background .22s ease; }
+.design-home-btn.is-ready { box-shadow:0 10px 28px rgba(196,154,69,.22); }
+.design-home-btn:focus-visible { outline:3px solid rgba(196,154,69,.42); outline-offset:4px; }
+.design-home-note { min-height:22px; line-height:1.65; }
+.design-home-note { color: rgba(255,255,255,.68); font-size: .78rem; line-height: 1.55; margin: 9px 2px 0; }
+
+
+
+/* =====================================
+   PROFESSIONAL FLOOR-WISE PLANNER
+===================================== */
+.planner-intro{display:flex;gap:13px;align-items:flex-start;padding:15px 16px;margin:4px 0 20px;background:#fbf8f1;border:1px solid #eee3ce;border-radius:11px}
+.planner-intro-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:9px;background:#f0e4ca;color:#9b742f}
+.planner-intro strong,.planner-intro span{display:block}
+.planner-intro strong{font-size:12px;color:#38332a;margin-bottom:4px}
+.planner-intro span{font-size:11px;line-height:1.65;color:#777}
+.floor-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin-bottom:16px}
+.floor-overview-item{padding:12px 13px;border:1px solid #ececec;border-radius:10px;background:#fff;min-width:0;cursor:pointer;transition:.2s}
+.floor-overview-item:hover,.floor-overview-item.active{border-color:#c49a45;box-shadow:0 4px 14px rgba(196,154,69,.10)}
+.floor-overview-item.active{background:#fffdf8}
+.floor-overview-item .fo-name{font-size:10px;color:#777;font-weight:700;display:block;margin-bottom:6px}
+.floor-overview-item .fo-count{font:800 17px Manrope,sans-serif;color:#252525;display:block}
+.floor-overview-item .fo-meta{font-size:9px;color:#999;display:block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.floor-tabs-wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:5px 0 13px;border-bottom:1px solid #eee}
+.floor-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.floor-tab{border:1px solid #e7e7e7;background:#fff;color:#666;border-radius:8px;padding:9px 13px;font-size:10px;font-weight:800;transition:.2s}
+.floor-tab:hover{border-color:#c49a45;color:#8a672b}
+.floor-tab.active{background:#242424;color:#fff;border-color:#242424;box-shadow:0 4px 10px rgba(0,0,0,.10)}
+.floor-tab .tab-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#c49a45;margin-right:6px;vertical-align:1px}
+.floor-tab-hint{font-size:9px;color:#999}
+.floor-editor{padding-top:17px}
+.floor-editor-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.floor-editor-head h4{font:800 16px Manrope,sans-serif;margin:0;color:#252525}
+.floor-editor-head p{font-size:10px;color:#888;margin:5px 0 0;line-height:1.5}
+.floor-capacity{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.capacity-chip{padding:7px 10px;border-radius:7px;background:#f6f6f6;color:#555;font-size:9px;font-weight:700}
+.capacity-chip strong{color:#292929}
+.floor-room-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.floor-room-grid .room-item{margin:0;min-width:0}
+.floor-room-grid .room-item.is-selected{border-color:#d7bd87;background:#fffdf8}
+.floor-room-grid .room-item .room-size{font-size:9px}
+.floor-room-grid .room-name{font-size:11px}
+.floor-room-grid .room-icon{width:34px;height:34px;flex:0 0 34px}
+.floor-room-grid .quantity-control{gap:7px}
+.floor-room-grid .qty-btn{width:27px;height:27px}
+.floor-room-grid .qty-value{min-width:14px;font-size:12px}
+.floor-custom-area{margin-top:15px;padding:14px;border:1px dashed #d9d1c2;border-radius:10px;background:#fcfbf8}
+.floor-custom-area label{font-size:10px;font-weight:800;color:#555;margin-bottom:7px}
+.floor-custom-area .form-control{max-width:220px;background:#fff}
+.floor-custom-area .field-note{font-size:9px;line-height:1.5}
+.floor-area-status{margin-top:15px;padding:14px;border:1px solid #e8e8e8;border-radius:10px;background:#fafafa}
+.floor-area-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:9px}
+.floor-area-top strong{font-size:10px;color:#444}
+.floor-area-top span{font-size:10px;color:#777;font-weight:700}
+.floor-area-track{height:8px;background:#e9e9e9;border-radius:20px;overflow:hidden}
+.floor-area-fill{height:100%;width:0;background:#4c9b69;border-radius:20px;transition:width .25s}
+.floor-area-bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:9px;color:#888}
+.floor-area-message{margin:8px 0 0;font-size:9px;line-height:1.5;color:#777}
+.floor-area-status.warning{background:#fffaf1;border-color:#f0dfbd}
+.floor-area-status.warning .floor-area-fill{background:#d99a32}
+.floor-area-status.limit-reached{background:#fff7f6;border-color:#efd1ce}
+.floor-area-status.limit-reached .floor-area-fill{background:#c64e43}
+.floor-editor-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.floor-editor-actions small{font-size:9px;color:#999}
+.floor-copy-btn{border:1px solid #e6e1d6;background:#fff;color:#7d612f;border-radius:7px;padding:8px 11px;font-size:9px;font-weight:800}
+.floor-copy-btn:hover{background:#fbf7ee;border-color:#d7bd87}
+.all-floors-summary{margin-top:18px;padding:14px 15px;background:#f7f7f7;border-radius:10px;border:1px solid #ededed}
+.all-floors-summary-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:9px}
+.all-floors-summary-head strong{font-size:10px;color:#444}
+.all-floors-summary-head span{font-size:9px;color:#888}
+.floor-summary-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #eaeaea;font-size:9px;color:#777}
+.floor-summary-row strong{color:#444}
+.all-floors-total{display:flex;justify-content:space-between;gap:10px;padding-top:10px;margin-top:5px;border-top:1px solid #ddd;font-size:10px;font-weight:800;color:#292929}
+.qty-btn:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:575.98px){.floor-room-grid{grid-template-columns:1fr}.floor-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.floor-tab{padding:8px 10px;font-size:9px}.floor-editor-head h4{font-size:14px}.floor-tabs-wrap{align-items:flex-start}.floor-tab-hint{width:100%}}
+
+
+/* Final interaction and safe-area refinements */
+body{padding-bottom:118px}
+.area-dock{pointer-events:none;z-index:1010;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.area-dock-inner{pointer-events:auto}
+.dock-jump{white-space:nowrap;min-height:36px}
+@media(max-width:600px){body{padding-bottom:150px}.area-dock{padding-left:10px;padding-right:10px}}
 </style>
 </head>
 
@@ -1407,228 +1527,30 @@ select:focus-visible {
 
 </div>
 
-<!-- ROOM CUSTOMIZATION -->
-
-<div class="calculator-card">
-
+<!-- FLOOR-WISE ROOM PLANNER -->
+<div class="calculator-card floor-planner-card">
     <div class="card-heading">
-
-        <div class="heading-icon">
-            <i class="fas fa-door-open"></i>
-        </div>
-
+        <div class="heading-icon"><i class="fas fa-layer-group"></i></div>
         <div>
-            <h3>02. Customize Your Rooms</h3>
-            <p>Select the spaces you want in your home.</p>
+            <h3>02. Floor-wise Room Planner</h3>
+            <p>Configure each floor independently. Every floor has its own room layout and covered-area allowance.</p>
         </div>
-
     </div>
 
-    <div class="room-list" id="roomList">
-
-        <div class="room-item" data-room="bedroom" data-area="140">
-            <div class="room-info">
-                <div class="room-icon"><i class="fas fa-bed"></i></div>
-                <div>
-                    <div class="room-name">Bedrooms</div>
-                    <div class="room-size">Approx. 140 sq. ft. each</div>
-                </div>
-            </div>
-            <div class="quantity-control">
-                <button type="button" class="qty-btn" data-action="minus" aria-label="Decrease bedrooms">−</button>
-                <span class="qty-value">3</span>
-                <button type="button" class="qty-btn" data-action="plus" aria-label="Increase bedrooms">+</button>
-            </div>
-        </div>
-
-        <div class="room-item" data-room="drawing" data-area="150">
-            <div class="room-info">
-                <div class="room-icon"><i class="fas fa-couch"></i></div>
-                <div>
-                    <div class="room-name">Drawing Rooms</div>
-                    <div class="room-size">Approx. 150 sq. ft. each</div>
-                </div>
-            </div>
-            <div class="quantity-control">
-                <button type="button" class="qty-btn" data-action="minus" aria-label="Decrease drawing rooms">−</button>
-                <span class="qty-value">1</span>
-                <button type="button" class="qty-btn" data-action="plus" aria-label="Increase drawing rooms">+</button>
-            </div>
-        </div>
-
-        <div class="room-item" data-room="lounge" data-area="160">
-            <div class="room-info">
-                <div class="room-icon"><i class="fas fa-tv"></i></div>
-                <div>
-                    <div class="room-name">TV Lounges</div>
-                    <div class="room-size">Approx. 160 sq. ft. each</div>
-                </div>
-            </div>
-            <div class="quantity-control">
-                <button type="button" class="qty-btn" data-action="minus" aria-label="Decrease lounges">−</button>
-                <span class="qty-value">1</span>
-                <button type="button" class="qty-btn" data-action="plus" aria-label="Increase lounges">+</button>
-            </div>
-        </div>
-
-        <div class="room-item" data-room="kitchen" data-area="80">
-            <div class="room-info">
-                <div class="room-icon"><i class="fas fa-utensils"></i></div>
-                <div>
-                    <div class="room-name">Kitchens</div>
-                    <div class="room-size">Approx. 80 sq. ft. each</div>
-                </div>
-            </div>
-            <div class="quantity-control">
-                <button type="button" class="qty-btn" data-action="minus" aria-label="Decrease kitchens">−</button>
-                <span class="qty-value">1</span>
-                <button type="button" class="qty-btn" data-action="plus" aria-label="Increase kitchens">+</button>
-            </div>
-        </div>
-
-        <div class="room-item" data-room="washroom" data-area="35">
-            <div class="room-info">
-                <div class="room-icon"><i class="fas fa-bath"></i></div>
-                <div>
-                    <div class="room-name">Washrooms</div>
-                    <div class="room-size">Approx. 35 sq. ft. each</div>
-                </div>
-            </div>
-            <div class="quantity-control">
-                <button type="button" class="qty-btn" data-action="minus" aria-label="Decrease washrooms">−</button>
-                <span class="qty-value">3</span>
-                <button type="button" class="qty-btn" data-action="plus" aria-label="Increase washrooms">+</button>
-            </div>
-        </div>
-
-        <div class="room-item" data-room="guest" data-area="120">
-            <div class="room-info">
-                <div class="room-icon"><i class="fas fa-user-friends"></i></div>
-                <div>
-                    <div class="room-name">Guest Rooms</div>
-                    <div class="room-size">Approx. 120 sq. ft. each</div>
-                </div>
-            </div>
-            <div class="quantity-control">
-                <button type="button" class="qty-btn" data-action="minus" aria-label="Decrease guest rooms">−</button>
-                <span class="qty-value">0</span>
-                <button type="button" class="qty-btn" data-action="plus" aria-label="Increase guest rooms">+</button>
-            </div>
-        </div>
-
-        <div class="room-item" data-room="servant" data-area="70">
-            <div class="room-info">
-                <div class="room-icon"><i class="fas fa-user"></i></div>
-                <div>
-                    <div class="room-name">Servant Rooms</div>
-                    <div class="room-size">Approx. 70 sq. ft. each</div>
-                </div>
-            </div>
-            <div class="quantity-control">
-                <button type="button" class="qty-btn" data-action="minus" aria-label="Decrease servant rooms">−</button>
-                <span class="qty-value">0</span>
-                <button type="button" class="qty-btn" data-action="plus" aria-label="Increase servant rooms">+</button>
-            </div>
-        </div>
-
-        <div class="room-item" data-room="store" data-area="30">
-            <div class="room-info">
-                <div class="room-icon"><i class="fas fa-box"></i></div>
-                <div>
-                    <div class="room-name">Store Rooms</div>
-                    <div class="room-size">Approx. 30 sq. ft. each</div>
-                </div>
-            </div>
-            <div class="quantity-control">
-                <button type="button" class="qty-btn" data-action="minus" aria-label="Decrease store rooms">−</button>
-                <span class="qty-value">0</span>
-                <button type="button" class="qty-btn" data-action="plus" aria-label="Increase store rooms">+</button>
-            </div>
-        </div>
-
-        <div class="room-item" data-room="balcony" data-area="40">
-            <div class="room-info">
-                <div class="room-icon"><i class="fas fa-building"></i></div>
-                <div>
-                    <div class="room-name">Balconies</div>
-                    <div class="room-size">Approx. 40 sq. ft. each</div>
-                </div>
-            </div>
-            <div class="quantity-control">
-                <button type="button" class="qty-btn" data-action="minus" aria-label="Decrease balconies">−</button>
-                <span class="qty-value">1</span>
-                <button type="button" class="qty-btn" data-action="plus" aria-label="Increase balconies">+</button>
-            </div>
-        </div>
-
-        <div class="room-item" data-room="terrace" data-area="60">
-            <div class="room-info">
-                <div class="room-icon"><i class="fas fa-sun"></i></div>
-                <div>
-                    <div class="room-name">Covered Terrace Areas</div>
-                    <div class="room-size">Approx. 60 sq. ft. each</div>
-                </div>
-            </div>
-            <div class="quantity-control">
-                <button type="button" class="qty-btn" data-action="minus" aria-label="Decrease terraces">−</button>
-                <span class="qty-value">0</span>
-                <button type="button" class="qty-btn" data-action="plus" aria-label="Increase terraces">+</button>
-            </div>
-        </div>
-
+    <div class="planner-intro">
+        <div class="planner-intro-icon"><i class="fas fa-lightbulb"></i></div>
+        <div><strong>How it works</strong><span>Select a floor below, then add only the rooms you need on that floor. Your plot size applies to every floor; the usable covered area is calculated separately.</span></div>
     </div>
 
-    <!-- AREA STATUS -->
-
-    <div class="area-status" id="areaStatus" role="status" aria-live="polite">
-
-        <div class="area-status-heading">
-            <i class="fas fa-ruler-combined"></i>
-            <strong>Available Construction Space</strong>
-        </div>
-
-        <div class="area-progress">
-            <div class="area-progress-fill" id="areaProgress"></div>
-        </div>
-
-        <div class="area-status-details">
-            <span id="areaUsed">Used: 0 Sq. Ft.</span>
-            <span id="areaRemaining">Remaining: 0 Sq. Ft.</span>
-        </div>
-
-        <p id="areaMessage">
-            Your selected room layout will be checked against the
-            estimated available covered area.
-        </p>
-
+    <div class="floor-overview" id="floorOverview" aria-label="Floor overview"></div>
+    <div class="floor-tabs-wrap">
+        <div class="floor-tabs" id="floorTabs" role="tablist" aria-label="Choose a floor"></div>
+        <div class="floor-tab-hint"><i class="fas fa-hand-pointer"></i> Select a floor to edit its rooms</div>
     </div>
 
-    <!-- CUSTOM AREA -->
+    <div class="floor-editor" id="floorEditor" aria-live="polite"></div>
 
-    <div class="custom-area">
-
-        <label class="form-label" for="extraArea">
-            <i class="fas fa-plus-circle text-warning"></i>
-            Additional Custom Covered Area (Sq. Ft.)
-        </label>
-
-        <input type="number"
-            id="extraArea"
-            class="form-control"
-            min="0"
-            max="100000"
-            step="1"
-            inputmode="numeric"
-            value="0"
-            placeholder="Enter additional covered area">
-
-        <p class="field-note mb-0">
-            Add extra covered space not listed above. The available
-            construction area limit will also apply to this field.
-        </p>
-
-    </div>
-
+    <div class="all-floors-summary" id="allFloorsSummary"></div>
 </div>
 
 <!-- FINISHING -->
@@ -1753,6 +1675,13 @@ select:focus-visible {
     </div>
 
     <div class="summary-actions">
+
+        <button type="button" class="design-home-btn" id="designHomeBtn" aria-describedby="designHomeNote" aria-label="Validate project and open the AI home design studio">
+            <i class="fas fa-drafting-compass"></i>
+            Design Your Home
+            <i class="fas fa-arrow-right"></i>
+        </button>
+        <p class="design-home-note" id="designHomeNote" role="status" aria-live="polite">Your project will be checked before opening the AI Design Studio.</p>
 
         <button type="button" class="btn btn-gold" id="whatsappBtn">
             <i class="fab fa-whatsapp"></i>
@@ -1950,7 +1879,7 @@ select:focus-visible {
 
     <div class="dock-progress-wrap">
 
-        <div class="dock-progress">
+        <div class="dock-progress" role="progressbar" aria-label="Estimated covered area used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <div class="dock-progress-fill" id="dockProgress"></div>
         </div>
 
@@ -1962,6 +1891,9 @@ select:focus-visible {
     </div>
 
     <div class="dock-percentage" id="dockPercentage">0%</div>
+    <button type="button" class="dock-jump" id="dockJump" aria-label="Jump to floor layout planner">
+        <i class="fas fa-sliders"></i> EDIT LAYOUT
+    </button>
 
 </div>
 </div>
@@ -1977,972 +1909,383 @@ select:focus-visible {
 "use strict";
 
 /* =====================================
-   CONFIGURATION
+   MUSHTAR CONTRACTING SMART ESTIMATOR
+   Floor-wise room planning + cost estimate
 ===================================== */
 
 const CONFIG = {
-
     coverageRatio: 0.65,
-
     circulationFactor: 1.35,
-
+    roomAreaScaleExponent: 0.8,
+    minRoomAreaScale: 0.70,
+    maxRoomAreaScale: 1.65,
     greyRate: 6500,
-
-    finishingRates: {
-        standard: 2000,
-        premium: 4000,
-        luxury: 7000
-    },
-
+    finishingRates: { standard: 2000, premium: 4000, luxury: 7000 },
     estimateVariation: 0.08,
-
     maxRoomQuantity: 20,
-
     maxExtraArea: 100000,
-
-    maxPlotSize: 10000
-
+    maxPlotSize: 10000,
+    maxFloors: 5
 };
 
-/* =====================================
-   ELEMENTS
-===================================== */
+const FLOOR_NAMES = ["Ground Floor", "First Floor", "Second Floor", "Third Floor", "Fourth Floor"];
+const ROOM_DEFINITIONS = [
+    { type:"bedroom", name:"Bedrooms", area:140, icon:"fa-bed", default:2 },
+    { type:"drawing", name:"Drawing Room", area:150, icon:"fa-couch", default:1 },
+    { type:"lounge", name:"TV Lounge", area:160, icon:"fa-tv", default:1 },
+    { type:"kitchen", name:"Kitchen", area:80, icon:"fa-utensils", default:1 },
+    { type:"washroom", name:"Washrooms", area:35, icon:"fa-bath", default:2 },
+    { type:"guest", name:"Guest Room", area:120, icon:"fa-user-friends", default:0 },
+    { type:"servant", name:"Servant Room", area:70, icon:"fa-user", default:0 },
+    { type:"store", name:"Store Room", area:30, icon:"fa-box", default:0 },
+    { type:"balcony", name:"Balconies", area:40, icon:"fa-building", default:0 },
+    { type:"terrace", name:"Covered Terrace", area:60, icon:"fa-sun", default:0 }
+];
 
 const $ = id => document.getElementById(id);
-
 const elements = {
-
-    plot: $("plotSize"),
-    customPlot: $("customPlot"),
-    customPlotWrap: $("customPlotWrap"),
-    floors: $("floors"),
-    constructionType: $("constructionType"),
-    roomList: $("roomList"),
-    extraArea: $("extraArea"),
-
-    areaStatus: $("areaStatus"),
-    areaProgress: $("areaProgress"),
-    areaUsed: $("areaUsed"),
-    areaRemaining: $("areaRemaining"),
-    areaMessage: $("areaMessage"),
-
-    totalPrice: $("totalPrice"),
-    priceRange: $("priceRange"),
-
-    coveredArea: $("coveredArea"),
-    plotSummary: $("plotSummary"),
-    floorSummary: $("floorSummary"),
-    finishSummary: $("finishSummary"),
-
-    greyPrice: $("greyPrice"),
-    finishPrice: $("finishPrice"),
-    rateSummary: $("rateSummary"),
-
-    breakArea: $("breakArea"),
-    breakGrey: $("breakGrey"),
-    breakFinish: $("breakFinish"),
-    breakTotal: $("breakTotal"),
-    breakRange: $("breakRange"),
-
-    dockProgress: $("dockProgress"),
-    dockUsed: $("dockUsed"),
-    dockRemaining: $("dockRemaining"),
-    dockPercentage: $("dockPercentage"),
-    dockSubtitle: $("dockSubtitle"),
-
-    whatsappBtn: $("whatsappBtn"),
-    printBtn: $("printBtn"),
-    resetBtn: $("resetBtn")
-
+    plot:$('plotSize'), customPlot:$('customPlot'), customPlotWrap:$('customPlotWrap'),
+    floors:$('floors'), constructionType:$('constructionType'),
+    floorOverview:$('floorOverview'), floorTabs:$('floorTabs'), floorEditor:$('floorEditor'),
+    allFloorsSummary:$('allFloorsSummary'),
+    totalPrice:$('totalPrice'), priceRange:$('priceRange'), coveredArea:$('coveredArea'),
+    plotSummary:$('plotSummary'), floorSummary:$('floorSummary'), finishSummary:$('finishSummary'),
+    greyPrice:$('greyPrice'), finishPrice:$('finishPrice'), rateSummary:$('rateSummary'),
+    breakArea:$('breakArea'), breakGrey:$('breakGrey'), breakFinish:$('breakFinish'),
+    breakTotal:$('breakTotal'), breakRange:$('breakRange'), dockProgress:$('dockProgress'),
+    dockUsed:$('dockUsed'), dockRemaining:$('dockRemaining'), dockPercentage:$('dockPercentage'),
+    dockSubtitle:$('dockSubtitle'), whatsappBtn:$('whatsappBtn'), printBtn:$('printBtn'),
+    resetBtn:$('resetBtn'), designHomeBtn:$('designHomeBtn'), designHomeNote:$('designHomeNote')
 };
 
-/* =====================================
-   ORIGINAL DEFAULT VALUES
-===================================== */
+const DEFAULTS = { plot:"120", customPlot:"300", floors:"2", constructionType:"complete", finish:"standard" };
+let activeFloor = 1;
+let floorPlans = [];
 
-const DEFAULTS = {
-
-    plot: "120",
-    customPlot: "300",
-    floors: "2",
-    constructionType: "complete",
-    finish: "standard",
-    extraArea: "0",
-
-    rooms: {
-        bedroom: 3,
-        drawing: 1,
-        lounge: 1,
-        kitchen: 1,
-        washroom: 3,
-        guest: 0,
-        servant: 0,
-        store: 0,
-        balcony: 1,
-        terrace: 0
+function numberFormat(n){return new Intl.NumberFormat("en-PK",{maximumFractionDigits:0}).format(Math.round(Number(n)||0));}
+function money(n){return "Rs. "+numberFormat(n);}
+function squareFeet(n){return numberFormat(n)+" Sq. Ft.";}
+function floorName(n){return FLOOR_NAMES[n-1]||`Floor ${n}`;}
+function getPlotSize(){
+    if(elements.plot.value==="other"){
+        const v=Number(elements.customPlot.value);
+        return Number.isFinite(v)&&v>0&&v<=CONFIG.maxPlotSize?v:null;
     }
-
-};
-
-/* =====================================
-   FORMATTING
-===================================== */
-
-function numberFormat(number) {
-
-    return new Intl.NumberFormat("en-PK", {
-        maximumFractionDigits: 0
-    }).format(Math.round(number));
-
+    const v=Number(elements.plot.value);
+    return Number.isFinite(v)&&v>0?v:null;
 }
-
-function money(number) {
-
-    return "Rs. " + numberFormat(number);
-
+function getFloorCount(){return Math.max(1,Math.min(CONFIG.maxFloors,Math.floor(Number(elements.floors.value)||1)));}
+function roomAreaScale(){const plot=getPlotSize();if(!plot)return 1;const raw=Math.pow(plot/120,CONFIG.roomAreaScaleExponent);return Math.min(CONFIG.maxRoomAreaScale,Math.max(CONFIG.minRoomAreaScale,raw));}
+function areaPerRoom(def){return Math.max(1,Math.round(def.area*roomAreaScale()));}
+function floorCapacity(){const plot=getPlotSize();return plot?Math.floor(plot*9*CONFIG.coverageRatio):0;}
+function makeFloorPlan(n){
+    const rooms={};
+    ROOM_DEFINITIONS.forEach(d=>rooms[d.type]=0);
+    // Sensible starter layout that fits common plot sizes; every quantity remains editable.
+    rooms.bedroom=1;
+    rooms.kitchen=1;
+    rooms.washroom=1;
+    if((getPlotSize()||120)>=120) rooms.lounge=1;
+    if((getPlotSize()||120)>=160) rooms.drawing=1;
+    if(n>1 && (getPlotSize()||120)>=120) rooms.balcony=1;
+    return {floorNumber:n,floorName:floorName(n),rooms,customArea:0};
 }
-
-function squareFeet(number) {
-
-    return numberFormat(number) + " Sq. Ft.";
-
+function syncFloorCount(){
+    const count=getFloorCount();
+    while(floorPlans.length<count)floorPlans.push(makeFloorPlan(floorPlans.length+1));
+    if(floorPlans.length>count)floorPlans=floorPlans.slice(0,count);
+    floorPlans.forEach((f,i)=>{f.floorNumber=i+1;f.floorName=floorName(i+1);});
+    if(activeFloor>count)activeFloor=count;
 }
+function getFloorRoomRawArea(plan){
+    return ROOM_DEFINITIONS.reduce((sum,d)=>sum+(Math.max(0,Number(plan.rooms[d.type])||0)*areaPerRoom(d)),0);
+}
+function getFloorUsedArea(plan){
+    const rooms=Math.ceil(getFloorRoomRawArea(plan)*CONFIG.circulationFactor);
+    const custom=Math.max(0,Math.min(CONFIG.maxExtraArea,Number(plan.customArea)||0));
+    return rooms+custom;
+}
+function getFloorRoomCount(plan){return ROOM_DEFINITIONS.reduce((s,d)=>s+(Number(plan.rooms[d.type])||0),0);}
+function getTotalCoveredArea(){return floorPlans.reduce((s,p)=>s+getFloorUsedArea(p),0);}
+function getTotalRoomCount(){return floorPlans.reduce((s,p)=>s+getFloorRoomCount(p),0);}
+function floorIsValid(plan){return getFloorRoomCount(plan)>0&&getFloorUsedArea(plan)<=floorCapacity();}
+function allFloorsValid(){return !!getPlotSize()&&floorPlans.length===getFloorCount()&&floorPlans.every(floorIsValid);}
+function getFinish(){const selected=document.querySelector('input[name="finish"]:checked');return selected?selected.id:"standard";}
+function getFinishName(){return ({standard:"Standard",premium:"Premium",luxury:"Luxury"})[getFinish()]||"Standard";}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-/* =====================================
-   GET PLOT SIZE
-===================================== */
+function renderFloorOverview(){
+    const cap=floorCapacity();
+    elements.floorOverview.innerHTML=floorPlans.map(p=>{
+        const used=getFloorUsedArea(p),pct=cap?Math.min(100,used/cap*100):0;
+        return `<button type="button" class="floor-overview-item ${p.floorNumber===activeFloor?'active':''}" data-floor-jump="${p.floorNumber}">
+            <span class="fo-name">${esc(p.floorName)}</span><span class="fo-count">${getFloorRoomCount(p)} <small style="font-size:9px;font-weight:600">spaces</small></span>
+            <span class="fo-meta">${numberFormat(used)} / ${numberFormat(cap)} sq. ft. · ${Math.round(pct)}%</span></button>`;
+    }).join('');
+}
+function renderFloorTabs(){
+    elements.floorTabs.innerHTML=floorPlans.map(p=>`<button type="button" role="tab" aria-selected="${p.floorNumber===activeFloor}" class="floor-tab ${p.floorNumber===activeFloor?'active':''}" data-floor-tab="${p.floorNumber}"><span class="tab-dot"></span>${esc(p.floorName)}</button>`).join('');
+}
+function renderFloorEditor(){
+    const p=floorPlans[activeFloor-1];if(!p)return;
+    const cap=floorCapacity(),used=getFloorUsedArea(p),remaining=Math.max(0,cap-used),pct=cap?Math.min(100,used/cap*100):0;
+    const state=used>cap?'limit-reached':pct>=85?'warning':'';
+    const roomCards=ROOM_DEFINITIONS.map(d=>{
+        const q=Number(p.rooms[d.type])||0;
+        return `<div class="room-item ${q>0?'is-selected':''}" data-room="${d.type}">
+            <div class="room-info"><div class="room-icon"><i class="fas ${d.icon}"></i></div><div><div class="room-name">${d.name}</div><div class="room-size">Approx. ${numberFormat(areaPerRoom(d))} sq. ft. each</div></div></div>
+            <div class="quantity-control"><button type="button" class="qty-btn" data-action="minus" data-room-type="${d.type}" aria-label="Decrease ${d.name}" ${q<=0?'disabled':''}>−</button><span class="qty-value">${q}</span><button type="button" class="qty-btn" data-action="plus" data-room-type="${d.type}" aria-label="Increase ${d.name}" ${q>=CONFIG.maxRoomQuantity||used+Math.ceil(areaPerRoom(d)*CONFIG.circulationFactor)>cap?'disabled':''}>+</button></div>
+        </div>`;
+    }).join('');
+    let message=used>cap?'This floor exceeds its estimated covered-area allowance. Reduce room quantities or custom area.':getFloorRoomCount(p)===0?'Add at least one room or space to this floor.':pct>=85?'This floor is close to its estimated covered-area limit. Keep room for circulation and design flexibility.':'This floor currently fits within its estimated covered-area allowance.';
+    elements.floorEditor.innerHTML=`
+      <div class="floor-editor-head"><div><h4>${esc(p.floorName)} Layout</h4><p>Plot footprint: ${numberFormat((getPlotSize()||0)*9)} sq. ft. · The plot size remains the same on every floor.</p></div>
+      <div class="floor-capacity"><span class="capacity-chip">Floor allowance: <strong>${squareFeet(cap)}</strong></span><span class="capacity-chip">Selected rooms: <strong>${getFloorRoomCount(p)}</strong></span></div></div>
+      <div class="floor-room-grid">${roomCards}</div>
+      <div class="floor-custom-area"><label for="floorCustomArea"><i class="fas fa-ruler-combined"></i> Additional custom covered area on ${esc(p.floorName)} (Sq. Ft.)</label><input type="number" id="floorCustomArea" class="form-control form-control-sm" min="0" max="${CONFIG.maxExtraArea}" step="1" value="${Math.max(0,Number(p.customArea)||0)}" inputmode="numeric"><p class="field-note mb-0">Use this only for covered spaces not listed above. It is counted against this floor's allowance.</p></div>
+      <div class="floor-area-status ${state}"><div class="floor-area-top"><strong><i class="fas fa-chart-pie"></i> ${esc(p.floorName)} Covered Area</strong><span>${Math.round(pct)}% used</span></div><div class="floor-area-track"><div class="floor-area-fill" style="width:${pct}%"></div></div><div class="floor-area-bottom"><span>Used: ${squareFeet(used)}</span><span>Remaining: ${squareFeet(remaining)}</span></div><p class="floor-area-message">${message}</p></div>
+      <div class="floor-editor-actions"><small>Optional rooms can remain at 0. You do not need to select every room.</small><button type="button" class="floor-copy-btn" id="copyPreviousFloor" ${activeFloor===1?'disabled':''}><i class="fas fa-copy"></i> Copy previous floor layout</button></div>`;
+}
+function renderAllFloorsSummary(){
+    const cap=floorCapacity();
+    const rows=floorPlans.map(p=>`<div class="floor-summary-row"><span>${esc(p.floorName)} · ${getFloorRoomCount(p)} spaces</span><strong>${squareFeet(getFloorUsedArea(p))} / ${squareFeet(cap)}</strong></div>`).join('');
+    elements.allFloorsSummary.innerHTML=`<div class="all-floors-summary-head"><strong><i class="fas fa-list-check"></i> Complete Home Layout</strong><span>${floorPlans.length} floor(s)</span></div>${rows}<div class="all-floors-total"><span>Total estimated covered area</span><strong>${squareFeet(getTotalCoveredArea())}</strong></div>`;
+}
+function renderPlanner(){renderFloorOverview();renderFloorTabs();renderFloorEditor();renderAllFloorsSummary();}
+function renderAreaTrackers(){
+    const cap=floorCapacity();
+    const totalCap=cap*floorPlans.length;
+    const used=getTotalCoveredArea();
+    const remaining=Math.max(0,totalCap-used);
+    const pct=totalCap?Math.min(100,used/totalCap*100):0;
+    const overLimit=floorPlans.some(p=>getFloorUsedArea(p)>cap);
 
-function getPlotSize() {
-
-    if (elements.plot.value === "other") {
-
-        const value = Number(elements.customPlot.value);
-
-        if (
-            !Number.isFinite(value) ||
-            value <= 0 ||
-            value > CONFIG.maxPlotSize
-        ) {
-            return null;
-        }
-
-        return value;
+    // The fixed dock is the single live area tracker. The previous build
+    // referenced removed #areaStatus/#areaProgress nodes, throwing during
+    // initialisation before the Design Your Home click handler was attached.
+    if(elements.dockProgress){
+        elements.dockProgress.style.width=pct+'%';
+        elements.dockProgress.style.background=(!getPlotSize()||overLimit)?'#c64e43':pct>=85?'#d99a32':'#4c9b69';
+        elements.dockProgress.parentElement?.setAttribute('aria-valuenow',String(Math.round(pct)));
     }
-
-    return Number(elements.plot.value);
-
+    if(elements.dockUsed)elements.dockUsed.textContent=`Used: ${squareFeet(used)}`;
+    if(elements.dockRemaining)elements.dockRemaining.textContent=`Remaining: ${squareFeet(remaining)}`;
+    if(elements.dockPercentage)elements.dockPercentage.textContent=Math.round(pct)+'%';
+    if(elements.dockSubtitle)elements.dockSubtitle.textContent=`${squareFeet(totalCap)} estimated total capacity · ${squareFeet(cap)} per floor`;
 }
-
-/* =====================================
-   GET ROOM INFORMATION
-===================================== */
-
-function getRoomItems() {
-
-    return [...elements.roomList.querySelectorAll(".room-item")];
-
-}
-
-function getRoomQuantity(item) {
-
-    return Number(
-        item.querySelector(".qty-value").textContent
-    );
-
-}
-
-function getRawRoomArea() {
-
-    return getRoomItems().reduce((total, item) => {
-
-        const quantity = getRoomQuantity(item);
-
-        const area = Number(item.dataset.area);
-
-        return total + (quantity * area);
-
-    }, 0);
-
-}
-
-/* =====================================
-   GET ADDITIONAL AREA
-===================================== */
-
-function getExtraArea() {
-
-    const value = Number(elements.extraArea.value);
-
-    if (!Number.isFinite(value) || value < 0) {
-        return 0;
+function getValidationIssues(){
+    const plot=getPlotSize();
+    if(!plot)return ['Enter a valid plot size before opening the Design Studio.'];
+    if(floorPlans.length!==getFloorCount())return ['Please wait for the floor planner to finish updating.'];
+    const cap=floorCapacity();
+    for(const plan of floorPlans){
+        const used=getFloorUsedArea(plan);
+        if(used>cap)return [`${plan.floorName}: selected area (${squareFeet(used)}) exceeds its allowance (${squareFeet(cap)}). Reduce rooms or custom area.`];
     }
+    if(getTotalRoomCount()<=0)return ['Add at least one room or space anywhere in your project before continuing.'];
+    return [];
+}
 
-    const plot = getPlotSize();
-
-    /* Do not allow custom covered area to exceed the
-       remaining capacity after the selected rooms. */
-    if (!plot) {
-        return Math.min(value, CONFIG.maxExtraArea);
+function calculateEstimate(){
+    syncFloorCount();
+    const plot=getPlotSize();
+    if(!plot){
+        renderPlanner();renderAreaTrackers();elements.totalPrice.textContent='Invalid Plot';elements.priceRange.textContent='Please enter a valid custom plot size.';elements.designHomeBtn.disabled=false;elements.designHomeBtn.classList.remove('is-ready');elements.designHomeNote.textContent='Action needed: enter a valid plot size (greater than 0 and within the supported limit).';return null;
     }
-
-    const capacity = getAvailableCapacity();
-
-    const roomArea = Math.ceil(
-        getRawRoomArea() * CONFIG.circulationFactor
-    );
-
-    const remainingForCustomArea = Math.max(
-        0,
-        capacity - roomArea
-    );
-
-    return Math.min(
-        value,
-        CONFIG.maxExtraArea,
-        remainingForCustomArea
-    );
-
+    const floors=getFloorCount(),coveredArea=getTotalCoveredArea(),capacity=floorCapacity()*floors;
+    const constructionType=elements.constructionType.value,finish=getFinish(),finishName=getFinishName();
+    const greyRate=CONFIG.greyRate,finishingRate=constructionType==='grey'?0:CONFIG.finishingRates[finish];
+    const greyCost=coveredArea*greyRate,finishingCost=coveredArea*finishingRate,totalCost=greyCost+finishingCost,totalRate=greyRate+finishingRate;
+    const minimum=Math.round(totalCost*(1-CONFIG.estimateVariation)),maximum=Math.round(totalCost*(1+CONFIG.estimateVariation));
+    const valid=allFloorsValid()&&coveredArea>0;
+    elements.totalPrice.textContent=money(totalCost);elements.priceRange.textContent=money(minimum)+' - '+money(maximum);
+    elements.coveredArea.textContent=squareFeet(coveredArea);elements.plotSummary.textContent=numberFormat(plot)+' Sq. Yards';
+    elements.floorSummary.textContent=floors===1?'Ground Floor':`Ground + ${floors-1}`;
+    elements.finishSummary.textContent=constructionType==='grey'?'Grey Only':finishName;
+    elements.greyPrice.textContent=money(greyCost);elements.finishPrice.textContent=money(finishingCost);elements.rateSummary.textContent=money(totalRate);
+    elements.breakArea.textContent=squareFeet(coveredArea);elements.breakGrey.textContent=money(greyCost);elements.breakFinish.textContent=money(finishingCost);elements.breakTotal.textContent=money(totalCost);elements.breakRange.textContent=money(minimum)+' - '+money(maximum);
+    renderPlanner();renderAreaTrackers();
+    elements.designHomeBtn.disabled=false;
+    elements.designHomeBtn.classList.toggle('is-ready',valid);
+    elements.designHomeBtn.setAttribute('aria-label',valid?'Open the AI home design studio':'Check project requirements before opening the AI home design studio');
+    const issues=getValidationIssues();
+    elements.designHomeNote.textContent=valid
+        ? 'Project verified · All floor layouts fit their estimated allowances. Open the AI Design Studio.'
+        : (issues[0] || 'Review the floor layouts before continuing.');
+    return {plot,floors,coveredArea,capacity,constructionType,finish,finishName,greyRate,finishingRate,greyCost,finishingCost,totalRate,totalCost,minimum,maximum,valid};
+}
+function selectFloor(n){activeFloor=Math.max(1,Math.min(getFloorCount(),Number(n)||1));renderPlanner();renderAreaTrackers();}
+function updateFloorRoom(type,action){
+    const p=floorPlans[activeFloor-1],d=ROOM_DEFINITIONS.find(x=>x.type===type);if(!p||!d)return;
+    const current=Number(p.rooms[type])||0;
+    if(action==='plus'){
+        if(current>=CONFIG.maxRoomQuantity)return;
+        const nextUsed=getFloorUsedArea(p)+Math.ceil(areaPerRoom(d)*CONFIG.circulationFactor);
+        if(nextUsed>floorCapacity()){alert(`There is not enough estimated covered area left on ${p.floorName} for another ${d.name.toLowerCase()}.`);return;}
+        p.rooms[type]=current+1;
+    }else p.rooms[type]=Math.max(0,current-1);
+    calculateEstimate();
 }
 
-/* =====================================
-   CALCULATE CAPACITY
-===================================== */
-
-function getAvailableCapacity() {
-
-    const plotSize = getPlotSize();
-
-    if (!plotSize) return 0;
-
-    const plotSquareFeet = plotSize * 9;
-
-    const floors = Number(elements.floors.value);
-
-    return Math.floor(
-        plotSquareFeet *
-        CONFIG.coverageRatio *
-        floors
-    );
-
-}
-
-/* =====================================
-   CALCULATE COVERED AREA
-===================================== */
-
-function getUsedArea() {
-
-    const roomArea = getRawRoomArea();
-
-    const extraArea = getExtraArea();
-
-    return Math.ceil(
-        roomArea * CONFIG.circulationFactor + extraArea
-    );
-
-}
-
-/* =====================================
-   GET FINISHING TYPE
-===================================== */
-
-function getFinish() {
-
-    const selected = document.querySelector(
-        'input[name="finish"]:checked'
-    );
-
-    if (!selected) return "standard";
-
-    return selected.id;
-
-}
-
-function getFinishName() {
-
-    const names = {
-        standard: "Standard",
-        premium: "Premium",
-        luxury: "Luxury"
-    };
-
-    return names[getFinish()] || "Standard";
-
-}
-
-/* =====================================
-   VALIDATION
-===================================== */
-
-function isValid() {
-
-    const plot = getPlotSize();
-
-    if (!plot) {
-
-        elements.customPlot.classList.add("is-invalid");
-
-        return false;
+// Floor planner interactions (delegated for dynamically-rendered controls).
+elements.floorTabs.addEventListener('click',e=>{const b=e.target.closest('[data-floor-tab]');if(b)selectFloor(Number(b.dataset.floorTab));});
+elements.floorOverview.addEventListener('click',e=>{const b=e.target.closest('[data-floor-jump]');if(b)selectFloor(Number(b.dataset.floorJump));});
+elements.floorEditor.addEventListener('click',e=>{
+    const qty=e.target.closest('.qty-btn');if(qty){updateFloorRoom(qty.dataset.roomType,qty.dataset.action);return;}
+    if(e.target.closest('#copyPreviousFloor')){
+        if(activeFloor<=1)return;
+        const previous=floorPlans[activeFloor-2],current=floorPlans[activeFloor-1];
+        current.rooms={...previous.rooms};current.customArea=previous.customArea;
+        calculateEstimate();
     }
-
-    elements.customPlot.classList.remove("is-invalid");
-
-    if (
-        plot <= 0 ||
-        plot > CONFIG.maxPlotSize
-    ) {
-        return false;
+});
+elements.floorEditor.addEventListener('change',e=>{
+    if(e.target.id==='floorCustomArea'){
+        const p=floorPlans[activeFloor-1];let value=Math.max(0,Math.min(CONFIG.maxExtraArea,Number(e.target.value)||0));
+        const roomArea=Math.ceil(getFloorRoomRawArea(p)*CONFIG.circulationFactor);
+        p.customArea=Math.min(value,Math.max(0,floorCapacity()-roomArea));
+        if(Number(e.target.value)!==p.customArea)e.target.value=p.customArea;
+        calculateEstimate();
     }
+});
 
-    const used = getUsedArea();
+// Property controls.
+elements.plot.addEventListener('change',()=>{elements.customPlotWrap.style.display=elements.plot.value==='other'?'block':'none';calculateEstimate();});
+elements.customPlot.addEventListener('input',calculateEstimate);
+elements.floors.addEventListener('change',()=>{syncFloorCount();calculateEstimate();});
+elements.constructionType.addEventListener('change',calculateEstimate);
+document.querySelectorAll('input[name="finish"]').forEach(input=>input.addEventListener('change',calculateEstimate));
 
-    const capacity = getAvailableCapacity();
-
-    return used <= capacity && used > 0;
-
+function buildFloorPayload(){
+    const cap=floorCapacity();
+    return floorPlans.map(p=>({
+        floorNumber:p.floorNumber,
+        floorName:p.floorName,
+        plotSizeSqYards:getPlotSize(),
+        plotAreaSqFt:getPlotSize()*9,
+        availableCoveredAreaSqFt:cap,
+        selectedCoveredAreaSqFt:getFloorUsedArea(p),
+        roomAreaSqFt:Math.ceil(getFloorRoomRawArea(p)*CONFIG.circulationFactor),
+        customCoveredAreaSqFt:Number(p.customArea)||0,
+        rooms:ROOM_DEFINITIONS.map(d=>({type:d.type,name:d.name,quantity:Number(p.rooms[d.type])||0,approximateAreaEach:areaPerRoom(d)})).filter(r=>r.quantity>0)
+    }));
 }
-
-/* =====================================
-   UPDATE ROOM BUTTONS
-===================================== */
-
-function updateRoomButtons() {
-
-    const capacity = getAvailableCapacity();
-
-    const currentUsed = getUsedArea();
-
-    getRoomItems().forEach(item => {
-
-        const quantity = getRoomQuantity(item);
-
-        const roomArea = Number(item.dataset.area);
-
-        const plusButton = item.querySelector(
-            '[data-action="plus"]'
-        );
-
-        const minusButton = item.querySelector(
-            '[data-action="minus"]'
-        );
-
-        const additionalRequired = Math.ceil(
-            roomArea * CONFIG.circulationFactor
-        );
-
-        const canAdd =
-            currentUsed + additionalRequired <= capacity &&
-            quantity < CONFIG.maxRoomQuantity;
-
-        plusButton.disabled = !canAdd;
-
-        minusButton.disabled = quantity <= 0;
-
-    });
-
-}
-
-/* =====================================
-   UPDATE AREA STATUS
-===================================== */
-
-function updateAreaStatus() {
-
-    const capacity = getAvailableCapacity();
-
-    const used = getUsedArea();
-
-    const remaining = Math.max(0, capacity - used);
-
-    const percentage = capacity > 0
-        ? Math.min(100, (used / capacity) * 100)
-        : 0;
-
-    const validPlot = getPlotSize() !== null;
-
-    elements.areaUsed.textContent =
-        "Used: " + squareFeet(used);
-
-    elements.areaRemaining.textContent =
-        "Remaining: " + squareFeet(remaining);
-
-    elements.areaProgress.style.width =
-        percentage + "%";
-
-    elements.areaStatus.classList.remove(
-        "warning",
-        "limit-reached"
-    );
-
-    if (!validPlot) {
-
-        elements.areaMessage.textContent =
-            "Please enter a valid custom plot size to calculate available construction space.";
-
-        elements.areaStatus.classList.add("limit-reached");
-
-    } else if (used > capacity) {
-
-        elements.areaMessage.textContent =
-            "Your selected layout exceeds the available planning capacity. Reduce the room quantities or custom area.";
-
-        elements.areaStatus.classList.add("limit-reached");
-
-    } else if (percentage >= 85) {
-
-        elements.areaMessage.textContent =
-            "You are approaching the assumed available construction capacity. Consider keeping some space for design flexibility.";
-
-        elements.areaStatus.classList.add("warning");
-
-    } else {
-
-        elements.areaMessage.textContent =
-            "Your selected layout currently fits within the assumed covered-area capacity. Final feasibility requires architectural review.";
-
-    }
-
-    /* FIXED BOTTOM TRACKER */
-
-    elements.dockProgress.style.width =
-        percentage + "%";
-
-    elements.dockUsed.textContent =
-        "Used: " + squareFeet(used);
-
-    elements.dockRemaining.textContent =
-        "Remaining: " + squareFeet(remaining);
-
-    elements.dockPercentage.textContent =
-        Math.round(percentage) + "%";
-
-    elements.dockSubtitle.textContent =
-        squareFeet(capacity) + " estimated total capacity";
-
-    if (!validPlot || used > capacity) {
-
-        elements.dockProgress.style.background = "#c64e43";
-
-    } else if (percentage >= 85) {
-
-        elements.dockProgress.style.background = "#d99a32";
-
-    } else {
-
-        elements.dockProgress.style.background = "#4c9b69";
-
-    }
-
-}
-
-/* =====================================
-   CALCULATE ESTIMATE
-===================================== */
-
-function calculateEstimate() {
-
-    const plot = getPlotSize();
-
-    if (!plot) {
-
-        updateAreaStatus();
-
-        updateRoomButtons();
-
-        elements.totalPrice.textContent = "Invalid Plot";
-
-        elements.priceRange.textContent =
-            "Please enter a valid custom plot size.";
-
-        return null;
-
-    }
-
-    const capacity = getAvailableCapacity();
-
-    const coveredArea = getUsedArea();
-
-    const floors = Number(elements.floors.value);
-
-    const constructionType = elements.constructionType.value;
-
-    const finish = getFinish();
-
-    const finishName = getFinishName();
-
-    const greyRate = CONFIG.greyRate;
-
-    const finishingRate =
-        constructionType === "grey"
-            ? 0
-            : CONFIG.finishingRates[finish];
-
-    const greyCost = coveredArea * greyRate;
-
-    const finishingCost =
-        coveredArea * finishingRate;
-
-    const totalCost =
-        greyCost + finishingCost;
-
-    const totalRate =
-        greyRate + finishingRate;
-
-    const minimum =
-        Math.round(totalCost * (1 - CONFIG.estimateVariation));
-
-    const maximum =
-        Math.round(totalCost * (1 + CONFIG.estimateVariation));
-
-    const remaining = Math.max(0, capacity - coveredArea);
-
-    const valid = coveredArea > 0 && coveredArea <= capacity;
-
-    /* SUMMARY */
-
-    elements.totalPrice.textContent =
-        money(totalCost);
-
-    elements.priceRange.textContent =
-        money(minimum) + " - " + money(maximum);
-
-    elements.coveredArea.textContent =
-        squareFeet(coveredArea);
-
-    elements.plotSummary.textContent =
-        numberFormat(plot) + " Sq. Yards";
-
-    elements.floorSummary.textContent =
-        floors === 1
-            ? "Ground Floor"
-            : "Ground + " + (floors - 1);
-
-    elements.finishSummary.textContent =
-        constructionType === "grey"
-            ? "Grey Only"
-            : finishName;
-
-    elements.greyPrice.textContent =
-        money(greyCost);
-
-    elements.finishPrice.textContent =
-        money(finishingCost);
-
-    elements.rateSummary.textContent =
-        money(totalRate);
-
-    /* BREAKDOWN */
-
-    elements.breakArea.textContent =
-        squareFeet(coveredArea);
-
-    elements.breakGrey.textContent =
-        money(greyCost);
-
-    elements.breakFinish.textContent =
-        money(finishingCost);
-
-    elements.breakTotal.textContent =
-        money(totalCost);
-
-    elements.breakRange.textContent =
-        money(minimum) + " - " + money(maximum);
-
-    updateAreaStatus();
-
-    updateRoomButtons();
-
+function buildProject(data){
+    const plans=buildFloorPayload();
+    const flatRooms=plans.flatMap(f=>f.rooms.map(r=>({...r,floorNumber:f.floorNumber,floorName:f.floorName})));
     return {
-
-        plot,
-        floors,
-        coveredArea,
-        capacity,
-        remaining,
-        constructionType,
-        finish,
-        finishName,
-        greyRate,
-        finishingRate,
-        greyCost,
-        finishingCost,
-        totalRate,
-        totalCost,
-        minimum,
-        maximum,
-        valid
-
+        schemaVersion:2,
+        plotSizeSqYards:data.plot,
+        floors:data.floors,
+        constructionType:data.constructionType,
+        finishing:data.finish,
+        coveredAreaSqFt:data.coveredArea,
+        availableCoveredAreaPerFloorSqFt:floorCapacity(),
+        floorPlans:plans,
+        rooms:flatRooms,
+        floorAreaSummary:plans.map(f=>({floorNumber:f.floorNumber,floorName:f.floorName,coveredAreaSqFt:f.selectedCoveredAreaSqFt,roomCount:f.rooms.reduce((s,r)=>s+r.quantity,0)}))
     };
-
 }
 
-/* =====================================
-   ROOM QUANTITY CONTROLS
-===================================== */
+// WhatsApp: readable floor-by-floor room schedule + estimate.
+elements.whatsappBtn.addEventListener('click',()=>{
+    const data=calculateEstimate();if(!data||!data.valid){alert('Please complete every floor layout and correct any area warnings before sharing.');return;}
+    const lines=['*MUSHTAR CONTRACTING*','*PRELIMINARY HOUSE CONSTRUCTION ESTIMATE*','','*Property Details*',`Plot Size: ${data.plot} Sq. Yards`,`Floors: ${data.floors}`,`Construction Type: ${data.constructionType==='grey'?'Grey Structure Only':'Complete Construction'}`,`Total Covered Area: ${squareFeet(data.coveredArea)}`,'','*FLOOR-WISE ROOM LAYOUT*'];
+    buildFloorPayload().forEach(f=>{lines.push('',`*${f.floorName}*`,`Covered Area: ${squareFeet(f.selectedCoveredAreaSqFt)}`,`Floor Allowance: ${squareFeet(f.availableCoveredAreaSqFt)}`);f.rooms.forEach(r=>lines.push(`${r.name}: ${r.quantity}`));if(f.customCoveredAreaSqFt)lines.push(`Additional Covered Area: ${squareFeet(f.customCoveredAreaSqFt)}`);});
+    lines.push('','*Cost Breakdown*',`Grey Structure: ${money(data.greyCost)}`,`Finishing Cost: ${money(data.finishingCost)}`,`Estimated Total: ${money(data.totalCost)}`,`Estimated Range: ${money(data.minimum)} - ${money(data.maximum)}`,'','This is an approximate preliminary planning estimate, not an official quotation. Final rates require site assessment, drawings and agreed specifications.','', 'Mushtar Contracting','Karachi, Pakistan');
+    window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener,noreferrer');
+});
 
-elements.roomList.addEventListener("click", function(event) {
+elements.printBtn.addEventListener('click',()=>{const d=calculateEstimate();if(!d||!d.valid){alert('Please complete every floor layout before printing.');return;}window.print();});
 
-    const button = event.target.closest(".qty-btn");
+elements.resetBtn.addEventListener('click',()=>{
+    if(!confirm('Are you sure you want to reset all calculator settings and floor layouts?'))return;
+    elements.plot.value=DEFAULTS.plot;elements.customPlot.value='300';elements.customPlotWrap.style.display='none';elements.floors.value=DEFAULTS.floors;elements.constructionType.value=DEFAULTS.constructionType;document.getElementById(DEFAULTS.finish).checked=true;
+    floorPlans=[];activeFloor=1;syncFloorCount();calculateEstimate();window.scrollTo({top:0,behavior:'smooth'});
+});
 
-    if (!button || button.disabled) return;
+// Reliable project hand-off to the AI Design Studio.
+function openMushtarDesignStudio(){
+    const button=elements.designHomeBtn;
+    const note=elements.designHomeNote;
+    const data=calculateEstimate();
+    const issues=getValidationIssues();
 
-    const item = button.closest(".room-item");
-
-    const quantityElement =
-        item.querySelector(".qty-value");
-
-    const currentQuantity =
-        Number(quantityElement.textContent);
-
-    const action = button.dataset.action;
-
-    const currentArea = getUsedArea();
-
-    const capacity = getAvailableCapacity();
-
-    const roomArea = Number(item.dataset.area);
-
-    if (action === "plus") {
-
-        const nextArea = Math.ceil(
-            roomArea * CONFIG.circulationFactor
-        );
-
-        if (
-            currentArea + nextArea > capacity ||
-            currentQuantity >= CONFIG.maxRoomQuantity
-        ) {
-
-            alert(
-                "This room cannot be added because the assumed available construction area would be exceeded."
-            );
-
-            return;
-
+    if(!data || issues.length){
+        const issue=issues[0] || 'Please complete your project details before continuing.';
+        note.textContent=issue;
+        if(!getPlotSize()){
+            elements.plot.focus();
+            document.getElementById('propertyDetails')?.scrollIntoView({behavior:'smooth',block:'center'});
+        }else{
+            const invalidIndex=floorPlans.findIndex(p=>getFloorUsedArea(p)>floorCapacity());
+            if(invalidIndex>=0){
+                selectFloor(invalidIndex+1);
+                elements.floorEditor.scrollIntoView({behavior:'smooth',block:'center'});
+            }
         }
-
-        quantityElement.textContent =
-            currentQuantity + 1;
-
-    } else if (action === "minus") {
-
-        if (currentQuantity <= 0) return;
-
-        quantityElement.textContent =
-            currentQuantity - 1;
-
+        return false;
     }
 
-    clampCustomAreaToCapacity();
+    const project=buildProject(data);
+    project.schemaVersion=4;
+    project.projectSource='mushtar-smart-estimator';
+    project.createdAt=new Date().toISOString();
 
-    calculateEstimate();
+    const serialized=JSON.stringify(project);
+    // window.name is a same-tab hand-off fallback if browser storage is restricted.
+    try{ window.name='MUSHTAR_PROJECT_V4:'+serialized; }catch(e){ console.warn('window.name unavailable',e); }
+    try{ sessionStorage.setItem('mushtarHomeDesignProject',serialized); }catch(e){ console.warn('sessionStorage unavailable; using same-tab fallback.',e); }
+    try{ localStorage.setItem('mushtarHomeDesignProject',serialized); }catch(e){ /* optional fallback */ }
 
-});
+    // Verify storage when available; window.name remains the final fallback.
+    let verified=false;
+    try{
+        const saved=sessionStorage.getItem('mushtarHomeDesignProject') || localStorage.getItem('mushtarHomeDesignProject');
+        if(saved){
+            const parsed=JSON.parse(saved);
+            verified=Array.isArray(parsed.floorPlans) && parsed.floorPlans.length===data.floors;
+        }
+    }catch(e){ /* storage may be disabled */ }
+    if(!verified && !window.name.startsWith('MUSHTAR_PROJECT_V4:')){
+        note.textContent='Could not prepare project data. Please enable browser site storage and try again.';
+        return false;
+    }
 
-/* =====================================
-   KEEP CUSTOM AREA WITHIN CAPACITY
-===================================== */
+    const destination=new URL('./design-studio.html',window.location.href);
+    destination.search=new URLSearchParams({
+        plot:String(data.plot), floors:String(data.floors),
+        type:data.constructionType, finish:data.finish,
+        area:String(data.coveredArea), schema:'4'
+    }).toString();
 
-function clampCustomAreaToCapacity() {
-
-    const plot = getPlotSize();
-
-    if (!plot) return;
-
-    const capacity = getAvailableCapacity();
-
-    const roomArea = Math.ceil(
-        getRawRoomArea() * CONFIG.circulationFactor
-    );
-
-    const remainingForCustomArea = Math.max(
-        0,
-        capacity - roomArea
-    );
-
-    const currentValue = Number(elements.extraArea.value);
-
-    const safeValue = Number.isFinite(currentValue)
-        ? Math.max(0, currentValue)
-        : 0;
-
-    elements.extraArea.value = Math.min(
-        safeValue,
-        CONFIG.maxExtraArea,
-        remainingForCustomArea
-    );
-
+    button.disabled=true;
+    button.classList.add('is-opening');
+    button.innerHTML='<i class="fas fa-spinner fa-spin"></i> Opening Design Studio…';
+    note.textContent='Project verified. Opening your coordinated AI Design Studio…';
+    window.location.href=destination.href;
+    return true;
 }
 
-/* =====================================
-   CUSTOM AREA VALIDATION
-===================================== */
-
-elements.extraArea.addEventListener("input", function() {
-
-    let value = Number(this.value);
-
-    if (!Number.isFinite(value) || value < 0) {
-        value = 0;
-    }
-
-    value = Math.min(value, CONFIG.maxExtraArea);
-
-    /* Clamp the entered area to the remaining available
-       capacity so the user cannot push the layout over limit. */
-    const plot = getPlotSize();
-
-    if (plot) {
-
-        const capacity = getAvailableCapacity();
-
-        const roomArea = Math.ceil(
-            getRawRoomArea() * CONFIG.circulationFactor
-        );
-
-        const remainingForCustomArea = Math.max(
-            0,
-            capacity - roomArea
-        );
-
-        value = Math.min(value, remainingForCustomArea);
-
-    }
-
-    this.value = value;
-
-    calculateEstimate();
-
+// Assign directly as well as listening for keyboard/assistive activation.
+elements.designHomeBtn.disabled=false;
+elements.designHomeBtn.addEventListener('click',function(event){
+    event.preventDefault();
+    openMushtarDesignStudio();
+});
+elements.designHomeBtn.addEventListener('keydown',function(event){
+    if(event.key==='Enter' || event.key===' '){ event.preventDefault(); openMushtarDesignStudio(); }
 });
 
-/* =====================================
-   PLOT SIZE
-===================================== */
-
-elements.plot.addEventListener("change", function() {
-
-    const custom = this.value === "other";
-
-    elements.customPlotWrap.style.display =
-        custom ? "block" : "none";
-
-    clampCustomAreaToCapacity();
-
-    calculateEstimate();
-
+// The fixed live-area dock is an actual shortcut, not a decorative overlay.
+document.getElementById('dockJump')?.addEventListener('click',function(){
+    elements.floorEditor.scrollIntoView({behavior:'smooth',block:'center'});
+    elements.floorEditor.classList.add('dock-highlight');
+    window.setTimeout(()=>elements.floorEditor.classList.remove('dock-highlight'),1200);
 });
 
-elements.customPlot.addEventListener("input", function() {
-
-    calculateEstimate();
-
-});
-
-/* =====================================
-   FLOOR / CONSTRUCTION TYPE
-===================================== */
-
-elements.floors.addEventListener("change", function() {
-
-    clampCustomAreaToCapacity();
-
-    calculateEstimate();
-
-});
-
-elements.constructionType.addEventListener("change", calculateEstimate);
-
-/* =====================================
-   FINISHING OPTIONS
-===================================== */
-
-document.querySelectorAll('input[name="finish"]').forEach(input => {
-
-    input.addEventListener("change", calculateEstimate);
-
-});
-
-/* =====================================
-   WHATSAPP SHARE
-===================================== */
-
-elements.whatsappBtn.addEventListener("click", function() {
-
-    const data = calculateEstimate();
-
-    if (!data || !data.valid) {
-
-        alert(
-            "Please correct your plot size and room layout before sharing the estimate."
-        );
-
-        return;
-
-    }
-
-    const rooms = getRoomItems()
-        .filter(item => getRoomQuantity(item) > 0)
-        .map(item => {
-
-            const name = item.querySelector(".room-name").textContent;
-
-            return name + ": " + getRoomQuantity(item);
-
-        });
-
-    const message = [
-
-        "*MUSHTAR CONTRACTING*",
-
-        "*PRELIMINARY HOUSE CONSTRUCTION ESTIMATE*",
-
-        "",
-
-        "*Property Details*",
-
-        "Plot Size: " + data.plot + " Sq. Yards",
-
-        "Floors: " + (
-            data.floors === 1
-                ? "Ground Floor"
-                : "Ground + " + (data.floors - 1)
-        ),
-
-        "Construction Type: " +
-            (data.constructionType === "grey"
-                ? "Grey Structure Only"
-                : "Complete Construction"),
-
-        "Covered Area: " + squareFeet(data.coveredArea),
-
-        "",
-
-        "*Selected Room Layout*",
-
-        ...rooms,
-
-        "",
-
-        "*Cost Breakdown*",
-
-        "Grey Structure: " + money(data.greyCost),
-
-        "Finishing Cost: " + money(data.finishingCost),
-
-        "Estimated Total: " + money(data.totalCost),
-
-        "Estimated Range: " +
-            money(data.minimum) + " - " + money(data.maximum),
-
-        "Rate Per Sq. Ft.: " + money(data.totalRate),
-
-        "",
-
-        "*Important Note*",
-
-        "This is an approximate preliminary planning estimate, not an official quotation or guaranteed market price. Final rates will be determined after discussion, site assessment, drawings and agreed specifications.",
-
-        "",
-
-        "Mushtar Contracting",
-
-        "Karachi, Pakistan"
-
-    ].join("\n");
-
-    const whatsappURL =
-        "https://wa.me/?text=" + encodeURIComponent(message);
-
-    window.open(
-        whatsappURL,
-        "_blank",
-        "noopener,noreferrer"
-    );
-
-});
-
-/* =====================================
-   PRINT / SAVE PDF
-===================================== */
-
-elements.printBtn.addEventListener("click", function() {
-
-    const data = calculateEstimate();
-
-    if (!data || !data.valid) {
-
-        alert(
-            "Please correct your plot size and room layout before printing."
-        );
-
-        return;
-
-    }
-
-    window.print();
-
-});
-
-/* =====================================
-   RESET CALCULATOR
-===================================== */
-
-elements.resetBtn.addEventListener("click", function() {
-
-    const confirmed = confirm(
-        "Are you sure you want to reset all calculator settings?"
-    );
-
-    if (!confirmed) return;
-
-    elements.plot.value = DEFAULTS.plot;
-
-    elements.customPlot.value =
-        DEFAULTS.customPlot;
-
-    elements.customPlotWrap.style.display =
-        "none";
-
-    elements.floors.value =
-        DEFAULTS.floors;
-
-    elements.constructionType.value =
-        DEFAULTS.constructionType;
-
-    elements.extraArea.value =
-        DEFAULTS.extraArea;
-
-    document.getElementById(DEFAULTS.finish).checked = true;
-
-    getRoomItems().forEach(item => {
-
-        const roomName = item.dataset.room;
-
-        const defaultQuantity =
-            DEFAULTS.rooms[roomName] ?? 0;
-
-        item.querySelector(".qty-value").textContent =
-            defaultQuantity;
-
-    });
-
-    calculateEstimate();
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-});
-
-/* =====================================
-   INITIAL CALCULATION
-===================================== */
-
-/* This script is placed immediately before </body>,
-   so all calculator elements are already available. */
-calculateEstimate();
-
+// Initial state.
+syncFloorCount();calculateEstimate();
 </script>
 
 </body>
